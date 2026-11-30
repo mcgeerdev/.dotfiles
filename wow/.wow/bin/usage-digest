@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # usage-digest — headless weekly omp usage digest, committed to the
-# release branch. Mondays 09:00 + RunAtLoad catch-up (launchd runs a
-# sleep-missed job at wake but skips powered-off ones; the guard makes
-# the login/boot firing a no-op once this calendar week has a digest).
+# release branch. Daily 09:00 + RunAtLoad: the first run of a calendar
+# week writes its digest, and the guard makes every later run that week a
+# no-op. A Monday run that fails (offline, dirty worktree) is retried the
+# next day instead of losing the week.
 # This is also what keeps the release PR alive: even a week with no
 # improvements gets its digest commit, so the PR exists and has the
 # 7-day cadence.
@@ -22,7 +23,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HO
 # lockf re-runs this script holding the lock, so guards see finished work.
 [[ -n ${WOW_LOCKED:-} ]] || WOW_LOCKED=1 exec lockf -k -t 7200 "$HOME/Library/Caches/wow-jobs.lock" "$0" "$@"
 
-wt=$("$HOME/.wow/bin/wow-worktree") || { echo "usage-digest: no worktree, skipping"; exit 0; }
+wt="$HOME/.dotfiles-release"
 
 date=$(date +%F)
 prompt="Read skill://usage-audit/digest.md and follow it exactly."
@@ -30,7 +31,9 @@ backfill=""
 case "${1:-}" in
   "")
     # Guard by file name, not mtime: checkout rewrites mtimes, and a
-    # Tuesday catch-up must not suppress next Monday's run.
+    # Tuesday catch-up must not suppress next Monday's run. It reads the
+    # worktree as it is, before wow-worktree fetches, so the daily runs
+    # that find this week's digest never touch the network.
     monday=$(date -v-"$(( $(date +%u) - 1 ))"d +%F)
     if ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
         | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | grep -q .; then
@@ -55,6 +58,8 @@ case "${1:-}" in
     ;;
   *) echo "usage: usage-digest [--force | --as-of YYYY-MM-DD]" >&2; exit 2 ;;
 esac
+
+"$HOME/.wow/bin/wow-worktree" >/dev/null || { echo "usage-digest: no worktree, skipping"; exit 0; }
 
 exec "$HOME/.wow/bin/attn-run" \
   --id wow:usage-digest --title "wow · weekly usage digest $date" -- \
