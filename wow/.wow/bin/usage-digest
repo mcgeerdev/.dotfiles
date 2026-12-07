@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # usage-digest — headless weekly omp usage digest, committed to the
-# release branch. Mondays 09:00 + RunAtLoad catch-up (launchd runs a
-# sleep-missed job at wake but skips powered-off ones; the guard makes
-# the login/boot firing a no-op once this calendar week has a digest).
+# release branch. Daily 09:00 + RunAtLoad: the first run of a calendar
+# week writes its digest, and the guard makes every later run that week a
+# no-op. A Monday run that fails (offline, dirty worktree) is retried the
+# next day instead of losing the week.
 # This is also what keeps the release PR alive: even a week with no
 # improvements gets its digest commit, so the PR exists and has the
 # 7-day cadence.
@@ -13,16 +14,17 @@
 #                                   (UTC); does not queue the improve job
 set -uo pipefail
 
-# mise shims last: gitleaks (pre-commit hook) lives only there, and an
-# inactive shim such as gh must not shadow the Homebrew binary.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+# Homebrew first: ~/.local/bin holds an abandoned omp install that would
+# shadow Homebrew's. mise shims last: gitleaks (pre-commit hook) lives
+# only there, and an inactive shim such as gh must not shadow Homebrew's.
+export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
 
 # One WOW job at a time. RunAtLoad fires all four at login; they share the
 # release worktree, and wow-sync's reinstall would kill a job mid-run.
 # lockf re-runs this script holding the lock, so guards see finished work.
 [[ -n ${WOW_LOCKED:-} ]] || WOW_LOCKED=1 exec lockf -k -t 7200 "$HOME/Library/Caches/wow-jobs.lock" "$0" "$@"
 
-wt=$("$HOME/.wow/bin/wow-worktree") || { echo "usage-digest: no worktree, skipping"; exit 0; }
+wt="$HOME/.dotfiles-release"
 
 date=$(date +%F)
 prompt="Read skill://usage-audit/digest.md and follow it exactly."
@@ -30,7 +32,9 @@ backfill=""
 case "${1:-}" in
   "")
     # Guard by file name, not mtime: checkout rewrites mtimes, and a
-    # Tuesday catch-up must not suppress next Monday's run.
+    # Tuesday catch-up must not suppress next Monday's run. It reads the
+    # worktree as it is, before wow-worktree fetches, so the daily runs
+    # that find this week's digest never touch the network.
     monday=$(date -v-"$(( $(date +%u) - 1 ))"d +%F)
     if ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
         | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | grep -q .; then
@@ -56,6 +60,8 @@ case "${1:-}" in
   *) echo "usage: usage-digest [--force | --as-of YYYY-MM-DD]" >&2; exit 2 ;;
 esac
 
+"$HOME/.wow/bin/wow-worktree" >/dev/null || { echo "usage-digest: no worktree, skipping"; exit 0; }
+
 exec "$HOME/.wow/bin/attn-run" \
   --id wow:usage-digest --title "wow · weekly usage digest $date" -- \
   env WOW_PROMPT="$prompt" WOW_DATE="$date" WOW_BACKFILL="$backfill" \
@@ -63,6 +69,10 @@ exec "$HOME/.wow/bin/attn-run" \
   bash -c '
     set -euo pipefail
     wt="$HOME/.dotfiles-release"
+    # omp indexes transcripts into stats.db only when asked. attentiond
+    # asks every 5 minutes, but only while its spend source is healthy;
+    # without this the digest can read an index that is days old.
+    omp stats --summary >/dev/null
     omp -p --cwd "$wt" --model anthropic/claude-sonnet-5 --max-time 30m \
       --approval-mode yolo --config "$WOW_BIN/../omp-headless.yml" "$WOW_PROMPT"
     # Signals outside omp come from a script, not the model: counts only,
