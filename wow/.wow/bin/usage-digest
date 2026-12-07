@@ -14,9 +14,10 @@
 #                                   (UTC); does not queue the improve job
 set -uo pipefail
 
-# mise shims last: gitleaks (pre-commit hook) lives only there, and an
-# inactive shim such as gh must not shadow the Homebrew binary.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+# Homebrew first: ~/.local/bin holds an abandoned omp install that would
+# shadow Homebrew's. mise shims last: gitleaks (pre-commit hook) lives
+# only there, and an inactive shim such as gh must not shadow Homebrew's.
+export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
 
 # One WOW job at a time. RunAtLoad fires all four at login; they share the
 # release worktree, and wow-sync's reinstall would kill a job mid-run.
