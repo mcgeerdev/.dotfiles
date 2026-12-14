@@ -6,7 +6,8 @@
 # signal whatever now holds that number. Identity is argv[0] plus the recorded
 # process start time, and each test below is one way that can go wrong.
 #
-# Driven through a private XDG_STATE_HOME; never touches port 7717.
+# Driven through a private XDG_STATE_HOME and a private health URL; never
+# touches port 7717.
 set -uo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -15,6 +16,8 @@ work="$(mktemp -d)"
 export XDG_STATE_HOME="$work/state"
 state="$XDG_STATE_HOME/attentiond"
 mkdir -p "$state"
+# Nothing listens on the discard port, so a live daemon on 7717 cannot leak in.
+export ATTN_HEALTH_URL="http://127.0.0.1:9/health"
 
 failures=0
 victims=()
@@ -97,6 +100,20 @@ $daemon stop >/dev/null 2>&1
 sleep 0.4
 kill -0 "$mine" 2>/dev/null
 check "stop ends the process it owns" "$?" "1"
+
+# 6. Something answers the health URL but there is no pid we own: a copy started
+#    outside attn-daemon, whose log goes elsewhere. Status must say so rather
+#    than "not running".
+rm -f "$state/attentiond.pid" "$state/attentiond.bin" "$state/attentiond.started"
+mkdir -p "$work/www" && touch "$work/www/health"
+spawn python3 -m http.server 47717 --bind 127.0.0.1 --directory "$work/www" >/dev/null
+export ATTN_HEALTH_URL="http://127.0.0.1:47717/health"
+for _ in $(seq 1 25); do
+  curl -fsS --max-time 1 -o /dev/null "$ATTN_HEALTH_URL" 2>/dev/null && break
+  sleep 0.2
+done
+check "status names a daemon it did not start" \
+  "$($daemon status 2>&1 | grep -c 'running, but not started by attn-daemon')" "1"
 
 if [[ $failures -gt 0 ]]; then
   printf '\n%d failed\n' "$failures"

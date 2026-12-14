@@ -19,6 +19,9 @@ start_file="$state_dir/attentiond.started"
 log_file="$state_dir/attentiond.log"
 secrets="$HOME/.config/secrets.env"
 
+# Overridable so attn-daemon.test can keep off the live port.
+health_url="${ATTN_HEALTH_URL:-http://127.0.0.1:7717/health}"
+
 # The installed binary wins; the repo build is the fallback while developing.
 resolve_binary() {
   if command -v attentiond >/dev/null 2>&1; then
@@ -92,7 +95,7 @@ start() {
 
   # Something else already holds the port: a copy started by hand, or one left
   # behind. Say which, rather than dumping a bind error from a fresh process.
-  if curl -fsS --max-time 1 -o /dev/null http://127.0.0.1:7717/health 2>/dev/null; then
+  if curl -fsS --max-time 1 -o /dev/null "$health_url" 2>/dev/null; then
     printf 'attentiond: something is already serving 127.0.0.1:7717\n' >&2
     lsof -nP -iTCP:7717 -sTCP:LISTEN 2>/dev/null | sed -n '2,3p' | sed 's/^/  /' >&2
     printf '  stop it first, or leave it: `make status` will report it either way\n' >&2
@@ -121,7 +124,7 @@ start() {
       tail -n 15 "$log_file" >&2
       return 1
     fi
-    if curl -fsS --max-time 1 -o /dev/null http://127.0.0.1:7717/health 2>/dev/null; then
+    if curl -fsS --max-time 1 -o /dev/null "$health_url" 2>/dev/null; then
       printf 'attentiond: http://127.0.0.1:7717  (log: %s)\n' "$log_file"
       return 0
     fi
@@ -153,9 +156,15 @@ stop() {
 }
 
 status() {
-  local pid
+  local pid stray
   if pid=$(running_pid); then
     printf '  pid %s  %s\n' "$pid" "$log_file"
+  elif curl -fsS --max-time 1 -o /dev/null "$health_url" 2>/dev/null; then
+    # A copy started any other way logs somewhere else, so wow-signals has
+    # nothing to count. Saying "not running" here hid one for seven weeks.
+    stray=$(pgrep -x attentiond | paste -sd, -)
+    printf '  running, but not started by attn-daemon%s\n' "${stray:+ (pid $stray)}"
+    printf '  its log does not reach %s: stop it, then run `attn-daemon start`\n' "$log_file"
   else
     printf '  not running\n'
   fi
