@@ -77,7 +77,6 @@ eval "$(starship init zsh)"
 autoload -U compinit && compinit
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 source <(carapace _carapace)
-alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 # Shell shtuff
 source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
