@@ -1,0 +1,11 @@
+git
+github-cli
+ghostty
+jq
+libnotify
+lua
+mise
+neovim
+stow
+ttf-firacode-nerd
+zsh

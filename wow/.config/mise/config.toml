@@ -1,0 +1,12 @@
+# CLI tools for every machine. Stowed to ~/.config/mise/config.toml, so
+# `mise use -g <tool>` writes here and the change is tracked. install.sh runs
+# `mise install`. What mise cannot install goes in Brewfile or packages/arch.txt.
+[tools]
+carapace = "latest"
+fzf = "latest"
+gitleaks = "8.30.1"
+"github:caarlos0/timer" = "latest"
+kubectl = "latest"
+ripgrep = "latest"
+starship = "latest"
+stylua = "latest"
