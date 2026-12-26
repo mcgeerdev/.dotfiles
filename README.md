@@ -19,9 +19,8 @@ shell with `chsh -s /usr/bin/zsh`.
 ## Layout
 
 - `wow/`: shared by every machine.
-- `wow-darwin/`, `wow-linux/`: what only one OS needs, stowed over the same
-  paths. `~/.zshrc.d/os.zsh` holds shell settings, and `~/.config/ghostty/os`
-  holds Ghostty settings, which the shared Ghostty config loads last.
+- `wow-darwin/`, `wow-linux/`: what only one OS needs. Each holds
+  `~/.zshrc.d/os.zsh`, which `~/.zshrc` sources first.
 - `wow/.config/mise/config.toml`: command-line tools for both OSes. Add one
   with `mise use -g <tool>`; the file is a link, so the change lands here.
 - `Brewfile`, `packages/arch.txt`: what mise cannot install.
@@ -71,4 +70,3 @@ prints. `git commit --no-verify` skips the hook for one commit.
 
 - RayCast - Upgraded mac search: `CMD` + `SPACE`
 - Rectangle - Window management with the keyboard
-- Ghostty - GPU-accelerated native terminal; config managed in this repo

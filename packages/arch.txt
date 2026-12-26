@@ -1,6 +1,5 @@
 git
 github-cli
-ghostty
 jq
 libnotify
 lua

@@ -84,26 +84,6 @@ for f in fzf-tab/fzf-tab.plugin.zsh \
   [[ -r ~/.zsh/$f ]] && source ~/.zsh/$f
 done
 
-# Tab title: enclosing repo name (git or jj), else the current folder.
-# Gated to Ghostty because it is configured to stand down from managing the
-# title itself (`shell-integration-features = no-title` in
-# ~/.dotfiles/wow/.config/ghostty/config); a terminal that manages its own
-# title would overwrite the OSC 2 sequence below on every prompt.
-_repo_tab_title() {
-  [[ $TERM_PROGRAM == ghostty ]] || return
-  local dir=$PWD name=${PWD:t}
-  while [[ $dir != / ]]; do
-    if [[ -e $dir/.git || -d $dir/.jj ]]; then
-      name=${dir:t}
-      break
-    fi
-    dir=${dir:h}
-  done
-  printf '\e]2;%s\a' "${name:-/}"
-}
-autoload -Uz add-zsh-hook
-add-zsh-hook precmd _repo_tab_title
-
 # Herdr 
 export HERDR_CONFIG_PATH="$HOME/.wow/herdr/config.toml"
 

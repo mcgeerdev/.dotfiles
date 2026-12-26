@@ -11,8 +11,8 @@ onboarding = false
 
 # ── Theme ───────────────────────────────────────────────────────────────────
 # "terminal" makes the Herdr UI read the host terminal's ANSI palette, which
-# is how the Ghostty `matrix` theme (themes/matrix in the Ghostty config dir)
-# reaches Herdr. There is no theme import; this is the closest thing.
+# is how the terminal's theme reaches Herdr. There is no theme import; this is
+# the closest thing.
 #
 # auto_switch stays off because matrix has no light sibling.
 [theme]
@@ -26,7 +26,7 @@ auto_switch = false
 # var, so Herdr matches Tern and omp in any host terminal.
 #
 # panel_bg = "reset" lets the pane area fall through to the terminal's own
-# background (matrix `bg`, #0f191c, in both Tern and Ghostty).
+# background.
 [theme.custom]
 panel_bg = "reset"
 sidebar_bg = "#131f22"    # pendBg, Tern's card background
@@ -40,15 +40,16 @@ blue = "#4f7e7e"          # brightBlue
 red = "#ff0000"           # cursorRed, omp error
 
 # ── Keys ────────────────────────────────────────────────────────────────────
-# Herdr owns the Cmd shortcuts; Ghostty unbinds them so the chord reaches the
-# server as input. Every action keeps its prefix binding as the first entry,
-# so Ctrl+B still works and `prefix+?` still documents the real keymap.
+# Herdr owns the Cmd shortcuts; the host terminal has to pass them through
+# unbound so the chord reaches the server as input. Every action keeps its
+# prefix binding as the first entry, so Ctrl+B still works and `prefix+?`
+# still documents the real keymap.
 #
 # Cmd+digits go to tabs, Alt+digits to workspaces. The dev.to write-up had
 # this the other way round; tabs are switched far more often, so they get the
 # plainer chord. Cmd+Shift+digits is not an option: macOS owns Cmd+Shift+3,
 # +4 and +5 for screenshots at system level, so those never reach Herdr.
-# Alt+digits needs `macos-option-as-alt = true` in the Ghostty config.
+# Alt+digits needs the terminal to send Option as Alt.
 #
 # Pane focus sits on Cmd+Ctrl rather than plain Cmd because Cmd+K clears the
 # pane and Cmd+H is the macOS Hide shortcut.
@@ -71,8 +72,6 @@ focus_pane_down = ["prefix+j", "cmd+ctrl+j"]
 focus_pane_up = ["prefix+k", "cmd+ctrl+k"]
 focus_pane_right = ["prefix+l", "cmd+ctrl+l"]
 
-# Ghostty binds nothing to Cmd+B, so the chord already falls through to the
-# server and needs no unbind on the Ghostty side.
 toggle_sidebar = ["prefix+b", "cmd+b"]
 
 [ui]
@@ -85,19 +84,18 @@ agent_panel_sort = "priority"
 # done, idle and unknown stay separable at a glance.
 status_indicators = "symbols"
 
-# Herdr keeps the mouse. Turning this off hands wheel events to Ghostty, which
-# has nothing to scroll while Herdr holds the alternate screen, so pane
-# scrollback becomes unreachable with the trackpad. Pane focus clicks, sidebar
-# and tab-bar clicks, scrollbar and divider dragging go with it.
+# Herdr keeps the mouse. Turning this off hands wheel events to the host
+# terminal, which has nothing to scroll while Herdr holds the alternate screen,
+# so pane scrollback becomes unreachable with the trackpad. Pane focus clicks,
+# sidebar and tab-bar clicks, scrollbar and divider dragging go with it.
 #
-# The cost of keeping it: plain Cmd+click no longer opens URLs. That cannot be
-# fixed on either side. Ghostty encodes only shift, alt and ctrl into a mouse
-# report (src/Surface.zig), so Herdr never sees Cmd, and Ghostty skips link
-# matching entirely while a program is reporting mouse events.
+# The cost of keeping it: plain Cmd+click no longer opens URLs. Terminals put
+# only shift, alt and ctrl into a mouse report, so Herdr never sees Cmd, and
+# they skip their own link matching while a program is reporting mouse events.
 #
 # Two chords open a URL with capture on:
 #   ctrl+click        Herdr opens it itself
-#   shift+cmd+click   shift bypasses reporting, Ghostty matches and opens it
+#   shift+cmd+click   shift bypasses reporting, so the terminal opens it
 mouse_capture = true
 
 # Draw as little chrome as possible and let the host terminal frame the

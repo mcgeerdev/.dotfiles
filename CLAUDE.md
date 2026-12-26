@@ -11,15 +11,14 @@ single-machine reproducibility, not multi-user distribution.
 ## WHAT
 - `wow/` — shared stow package. `wow/.config/nvim/` is the Neovim config
   (LazyVim-based, has its own `CLAUDE.md`); `wow/.zshrc` is stowed to
-  `~/.zshrc`; `wow/.config/` also holds `starship.toml`, `ghostty/`
-  (`config` + `themes/matrix`), `wezterm/` and `mise/config.toml` (CLI tools
-  for every machine).
+  `~/.zshrc`; `wow/.config/` also holds `starship.toml` and `mise/config.toml`
+  (CLI tools for every machine).
 - `wow-darwin/`, `wow-linux/` — per-OS stow packages, stowed next to `wow/`.
-  Each has `.zshrc.d/os.zsh` (sourced first by `~/.zshrc`) and
-  `.config/ghostty/os` (loaded last by the shared Ghostty config). Config only
-  one OS needs goes here, never behind an OS check in `wow/`. Scripts are the
+  Each has `.zshrc.d/os.zsh`, sourced first by `~/.zshrc`. Config only one OS
+  needs goes here, never behind an OS check in `wow/`. Scripts are the
   exception: `wow/.wow/bin/wow-lib.sh` and `wow/.wow/Makefile` branch on
   `uname` because both OSes run the same jobs.
+- `archive/` — retired files, kept for reference. Not a stow package.
 - `Brewfile`, `packages/arch.txt` — packages mise cannot install.
 - `pkms/` — Personal knowledge submodule (private, gitignored content).
 - `claude/` — Claude/agent config submodule (`mcgeerdev/.claude`). Tracks the
@@ -46,8 +45,7 @@ nothing. Anything real (not a link) where a link belongs is moved to a new
 
 ### Edit a config
 1. Edit the file under `<folder>/.config/...` directly — symlinks point here.
-2. No rebuild step. Reload the relevant tool (`:Lazy sync`, `cmd+shift+,` in
-   Ghostty, restart wezterm).
+2. No rebuild step. Reload the relevant tool (`:Lazy sync`, a new shell).
 
 ### Submodules
 `pkms` and `claude` are separate repos. Neither is a stow package. Never stow
@@ -97,8 +95,4 @@ direct push works.
 - Never commit `pkms/`, `.env`, or anything under `obsidian/`.
 - Never edit symlinked targets in `$HOME` directly — edit the source here so
   changes are tracked.
-- `wow/.zshrc` is coupled to the Ghostty config: its `_repo_tab_title` precmd
-  hook is gated on `TERM_PROGRAM == ghostty` and relies on
-  `shell-integration-features = no-title`. Break either and tab titles silently
-  stop updating.
 - Commit style: see `~/.claude/rules/git-commit.md` (50/72, imperative).

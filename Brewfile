@@ -11,4 +11,3 @@ brew "stow"
 brew "terminal-notifier"
 
 cask "font-fira-code-nerd-font"
-cask "ghostty"

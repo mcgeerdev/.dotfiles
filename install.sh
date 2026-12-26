@@ -66,9 +66,12 @@ move_dirs_over_files() { # package, path relative to it (empty for the top)
 }
 
 # 1. Stow each package. A dry run lists what else blocks it; move those aside,
-# then stow. One package per stow call: restowing both at once aborts with
+# then stow. One package per stow call: restowing several at once aborts with
 # "unstow_contents() called with invalid target" where a directory is still
-# folded into the other package, as ~/.config/ghostty is from the old layout.
+# folded into another package.
+# Without a real ~/.config, stow links the whole directory into wow/, and every
+# other program's config would be written into the repo.
+mkdir -p "$HOME/.config"
 for pkg in "${packages[@]}"; do
   move_dirs_over_files "$pkg" ""
   conflicts="$(
