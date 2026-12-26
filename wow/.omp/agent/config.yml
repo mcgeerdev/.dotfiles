@@ -4,7 +4,7 @@ symbolPreset: unicode
 theme:
   dark: matrix
   light: matrix
-setupVersion: 2
+setupVersion: 3
 modelRoles:
   advisor: openai-codex/gpt-6-sol:high
   commit: anthropic/claude-haiku-4-5:low
@@ -132,7 +132,7 @@ bashInterceptor:
 github:
   enabled: true
 secrets:
-  enabled: true
+  enabled: on
 advisor:
   enabled: true
 ttsr:
@@ -168,11 +168,21 @@ statusLine:
       format: 24h
       showSeconds: false
   compactThinkingLevel: true
-hideThinkingBlock: true
+hideThinkingBlock: false
 display:
   shimmer: disabled
-  showTokenUsage: true
   smoothStreaming: false
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 tui:
   textSizing: false
   tight: true
@@ -182,12 +192,13 @@ shellMinimizer:
 live:
   voice: vale
 tts:
-  localVoice: am_puck
+  localVoice: easton
 speech:
-  voice: bm_george
+  voice: edwin
 interruptMode: immediate
 codexResets:
-  autoRedeem: "no"
+  autoRedeem5h: no
+  autoRedeemWeekly: no
 # ~/.omp/wt sits inside ~/.dotfiles, and APFS cannot clone a repository
 # into its own subtree, so isolated workers there fail with EINVAL.
 worktree:
