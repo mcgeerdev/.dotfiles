@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # usage-digest — headless weekly omp usage digest, committed to the
-# release branch. Mondays 09:00 + RunAtLoad catch-up (launchd runs a
-# sleep-missed job at wake but skips powered-off ones; the guard makes
-# the login/boot firing a no-op once this calendar week has a digest).
+# release branch. Mondays 09:00 + a login/boot catch-up (launchd runs a
+# sleep-missed job at wake but skips powered-off ones; systemd's
+# Persistent=true covers those; the guard makes the extra firing a no-op
+# once this calendar week has a digest).
 # This is also what keeps the release PR alive: even a week with no
 # improvements gets its digest commit, so the PR exists and has the
 # 7-day cadence.
@@ -13,14 +14,12 @@
 #                                   (UTC); does not queue the improve job
 set -uo pipefail
 
-# mise shims last: gitleaks (pre-commit hook) lives only there, and an
-# inactive shim such as gh must not shadow the Homebrew binary.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+. "$(dirname "$0")/wow-lib.sh"
 
-# One WOW job at a time. RunAtLoad fires all four at login; they share the
+# One WOW job at a time. The startup catch-up fires all four; they share the
 # release worktree, and wow-sync's reinstall would kill a job mid-run.
-# lockf re-runs this script holding the lock, so guards see finished work.
-[[ -n ${WOW_LOCKED:-} ]] || WOW_LOCKED=1 exec lockf -k -t 7200 "$HOME/Library/Caches/wow-jobs.lock" "$0" "$@"
+# wow_lock re-runs this script holding the lock, so guards see finished work.
+wow_lock "$0" "$@"
 
 wt=$("$HOME/.wow/bin/wow-worktree") || { echo "usage-digest: no worktree, skipping"; exit 0; }
 
@@ -31,7 +30,7 @@ case "${1:-}" in
   "")
     # Guard by file name, not mtime: checkout rewrites mtimes, and a
     # Tuesday catch-up must not suppress next Monday's run.
-    monday=$(date -v-"$(( $(date +%u) - 1 ))"d +%F)
+    monday=$(wow_monday)
     if ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
         | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | grep -q .; then
       echo "usage-digest: digest for the week of $monday exists, skipping"
@@ -83,5 +82,5 @@ exec "$HOME/.wow/bin/attn-run" \
     # A login catch-up fires improve alongside this job; its guard ran
     # before this digest existed. Queue it again behind the lock.
     [[ -n $WOW_BACKFILL ]] \
-      || launchctl kickstart "gui/$(id -u)/wow.wow-improve" 2>/dev/null || true
+      || make -C "$HOME/.wow" improve-run >/dev/null 2>&1 || true
   '

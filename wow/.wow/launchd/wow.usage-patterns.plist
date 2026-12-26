@@ -7,7 +7,7 @@
   <string>wow.usage-patterns</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/devanmcgeer/.wow/bin/usage-patterns</string>
+    <string>@HOME@/.wow/bin/usage-patterns</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
@@ -19,9 +19,9 @@
     <integer>30</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.usage-patterns.log</string>
+  <string>@HOME@/Library/Logs/wow.usage-patterns.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.usage-patterns.log</string>
+  <string>@HOME@/Library/Logs/wow.usage-patterns.log</string>
   <key>RunAtLoad</key>
   <true/>
 </dict>

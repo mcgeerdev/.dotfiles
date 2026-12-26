@@ -6,15 +6,15 @@ the user message says `Report month YYYY-MM.`, report that month.
 
 ## Data
 
-Every `/Users/devanmcgeer/.dotfiles-release/wow/.omp/audits/weekly/YYYY-MM-*.json`
+Every `~/.dotfiles-release/wow/.omp/audits/weekly/YYYY-MM-*.json`
 in the reported month, plus the newest earlier
-`/Users/devanmcgeer/.dotfiles-release/wow/.omp/audits/patterns/*.json`
+`~/.dotfiles-release/wow/.omp/audits/patterns/*.json`
 (ignore summary.json). Digests are the only data: no databases, no
 transcripts, no web.
 
 ## Output
 
-Write `/Users/devanmcgeer/.dotfiles-release/wow/.omp/audits/patterns/YYYY-MM.json`
+Write `~/.dotfiles-release/wow/.omp/audits/patterns/YYYY-MM.json`
 (create directories; overwrite on rerun):
 
 ```json

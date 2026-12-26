@@ -80,11 +80,11 @@ linked_names() {
 set_hide() { # file stage
   local f="$1" stage="$2"
   if [ "$stage" = testing ]; then
-    grep -q '^hide: true$' "$f" || sed -i '' '/^description:/a\
+    grep -q '^hide: true$' "$f" || { sed -i.bak '/^description:/a\
 hide: true
-' "$f"
+' "$f" && rm -f "$f.bak"; }
   else
-    sed -i '' '/^hide: true$/d' "$f"
+    sed -i.bak '/^hide: true$/d' "$f" && rm -f "$f.bak"
   fi
 }
 

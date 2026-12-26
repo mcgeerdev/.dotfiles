@@ -7,7 +7,7 @@
   <string>wow.wow-sync</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/devanmcgeer/.wow/bin/wow-sync</string>
+    <string>@HOME@/.wow/bin/wow-sync</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
@@ -17,9 +17,9 @@
     <integer>0</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.wow-sync.log</string>
+  <string>@HOME@/Library/Logs/wow.wow-sync.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.wow-sync.log</string>
+  <string>@HOME@/Library/Logs/wow.wow-sync.log</string>
   <key>RunAtLoad</key>
   <true/>
 </dict>

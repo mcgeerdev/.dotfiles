@@ -1,0 +1,6 @@
+[Unit]
+Description=WOW apply merged way-of-work releases
+
+[Service]
+Type=oneshot
+ExecStart=%h/.wow/bin/wow-sync

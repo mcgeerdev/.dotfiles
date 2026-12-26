@@ -1,6 +1,6 @@
 # Weekly way-of-work release
 
-You are working in `/Users/devanmcgeer/.dotfiles-release`, a git worktree
+You are working in `~/.dotfiles-release`, a git worktree
 checked out on `release/next`. Change the user's way of work where the
 audits show it would help, commit every change here, and write the
 release PR body: a changelog of what you changed and suggestions for
