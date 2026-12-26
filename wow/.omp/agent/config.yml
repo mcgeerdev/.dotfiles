@@ -7,13 +7,13 @@ theme:
 setupVersion: 2
 modelRoles:
   advisor: openai-codex/gpt-6-sol:high
-  commit: stencil/deepseek/deepseek-v4.1-flash
+  commit: anthropic/claude-haiku-4-5:low
   plan: anthropic/claude-fable-5:high
   slow: anthropic/claude-opus-5-5:high
   review: anthropic/claude-opus-5-5:high
-  smol: stencil/deepseek/deepseek-v4.1-flash
+  smol: anthropic/claude-haiku-5-5:low
   task: anthropic/claude-sonnet-5-5:medium
-  tiny: stencil/deepseek/deepseek-v4.1-flash
+  tiny: anthropic/claude-haiku-4-5:high
   vision: anthropic/claude-haiku-4-5
   default: anthropic/claude-opus-5-5:high
 mcp:
@@ -58,7 +58,7 @@ retry:
   fallbackChains:
     # Keep reviews going when the ChatGPT Plus quota runs out.
     advisor:
-      - stencil/deepseek/deepseek-v4.1-flash
+      - anthropic/claude-haiku-5-5:medium
       - anthropic/claude-sonnet-5:medium
 bashInterceptor:
   enabled: true
