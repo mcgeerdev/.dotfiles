@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-21",
+  "window_days": 7,
+  "totals": {
+    "cost": 79.7,
+    "tokens": 186023739,
+    "messages": 1471,
+    "tool_calls": 1145,
+    "prompts": 282,
+    "api_errors": 3
+  },
+  "by_project": [
+    {
+      "folder": "-didx.projects-engineering",
+      "agent_type": "main",
+      "msgs": 564,
+      "cost": 37.64,
+      "tokens": 78859197
+    },
+    {
+      "folder": "-devan.projects",
+      "agent_type": "main",
+      "msgs": 73,
+      "cost": 11.69,
+      "tokens": 16916296
+    },
+    {
+      "folder": "-didx.projects-engineering",
+      "agent_type": "subagent",
+      "msgs": 416,
+      "cost": 10.97,
+      "tokens": 49810115
+    },
+    {
+      "folder": "-Desktop-personal-UOL-CM1015 Computational Mathematics",
+      "agent_type": "main",
+      "msgs": 140,
+      "cost": 6.12,
+      "tokens": 8880311
+    },
+    {
+      "folder": "-devan.projects",
+      "agent_type": "advisor",
+      "msgs": 145,
+      "cost": 5.45,
+      "tokens": 22220886
+    },
+    {
+      "folder": "-didx.projects-mono",
+      "agent_type": "main",
+      "msgs": 64,
+      "cost": 3.22,
+      "tokens": 4932628
+    },
+    {
+      "folder": "-Desktop-personal-UOL",
+      "agent_type": "main",
+      "msgs": 40,
+      "cost": 2.28,
+      "tokens": 3328598
+    },
+    {
+      "folder": "-Desktop-personal-UOL-CM1015 Computational Mathematics",
+      "agent_type": "advisor",
+      "msgs": 19,
+      "cost": 1.57,
+      "tokens": 728637
+    },
+    {
+      "folder": "-didx.projects-mono",
+      "agent_type": "advisor",
+      "msgs": 6,
+      "cost": 0.38,
+      "tokens": 194501
+    },
+    {
+      "folder": "-Desktop-personal-UOL",
+      "agent_type": "advisor",
+      "msgs": 4,
+      "cost": 0.39,
+      "tokens": 152570
+    }
+  ],
+  "by_model": [
+    {
+      "model": "claude-opus-5-5",
+      "msgs": 612,
+      "cost": 60.67
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "msgs": 359,
+      "cost": 10.9
+    },
+    {
+      "model": "gpt-6-sol",
+      "msgs": 145,
+      "cost": 5.45
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "msgs": 29,
+      "cost": 2.33
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "msgs": 290,
+      "cost": 0.32
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "msgs": 36,
+      "cost": 0.03
+    }
+  ],
+  "tools": [
+    {
+      "tool": "read",
+      "agent_type": "subagent",
+      "calls": 179,
+      "errors": 3
+    },
+    {
+      "tool": "read",
+      "agent_type": "main",
+      "calls": 145,
+      "errors": 0
+    },
+    {
+      "tool": "bash",
+      "agent_type": "subagent",
+      "calls": 139,
+      "errors": 26
+    },
+    {
+      "tool": "bash",
+      "agent_type": "main",
+      "calls": 133,
+      "errors": 16
+    },
+    {
+      "tool": "read",
+      "agent_type": "advisor",
+      "calls": 103,
+      "errors": 0
+    },
+    {
+      "tool": "grep",
+      "agent_type": "subagent",
+      "calls": 84,
+      "errors": 1
+    },
+    {
+      "tool": "grep",
+      "agent_type": "main",
+      "calls": 70,
+      "errors": 4
+    },
+    {
+      "tool": "edit",
+      "agent_type": "main",
+      "calls": 56,
+      "errors": 4
+    },
+    {
+      "tool": "eval",
+      "agent_type": "main",
+      "calls": 42,
+      "errors": 2
+    },
+    {
+      "tool": "wait",
+      "agent_type": "subagent",
+      "calls": 37,
+      "errors": 0
+    },
+    {
+      "tool": "edit",
+      "agent_type": "subagent",
+      "calls": 34,
+      "errors": 3
+    },
+    {
+      "tool": "write",
+      "agent_type": "main",
+      "calls": 31,
+      "errors": 0
+    },
+    {
+      "tool": "glob",
+      "agent_type": "subagent",
+      "calls": 20,
+      "errors": 0
+    },
+    {
+      "tool": "wait",
+      "agent_type": "main",
+      "calls": 16,
+      "errors": 0
+    },
+    {
+      "tool": "task",
+      "agent_type": "subagent",
+      "calls": 15,
+      "errors": 0
+    },
+    {
+      "tool": "advise",
+      "agent_type": "advisor",
+      "calls": 9,
+      "errors": 0
+    },
+    {
+      "tool": "grep",
+      "agent_type": "advisor",
+      "calls": 7,
+      "errors": 2
+    },
+    {
+      "tool": "glob",
+      "agent_type": "advisor",
+      "calls": 6,
+      "errors": 0
+    },
+    {
+      "tool": "write",
+      "agent_type": "subagent",
+      "calls": 6,
+      "errors": 0
+    },
+    {
+      "tool": "ask",
+      "agent_type": "main",
+      "calls": 4,
+      "errors": 0
+    }
+  ],
+  "top_sessions": [
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-engineering/2026-12-14T09-33-43-394Z_01a273e6-9e62-70fc-b33d-e50634bce5ff.jsonl",
+      "cost": 14.92
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-engineering/2026-12-14T14-13-05-522Z_01a274e6-6372-70f4-aedb-0197ae4c682d.jsonl",
+      "cost": 14.77
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-devan.projects/2026-12-10T16-59-57-232Z_01a260e5-b7b0-700e-b059-43e009ec4813.jsonl",
+      "cost": 11.69
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-engineering/2026-12-09T20-48-57-737Z_01a25c91-0589-772d-b723-c7dbe35368ac.jsonl",
+      "cost": 6.15
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-devan.projects/2026-12-10T16-59-57-232Z_01a260e5-b7b0-700e-b059-43e009ec4813/__advisor.doctrine.jsonl",
+      "cost": 5.45
+    }
+  ],
+  "prompts_by_cwd": [
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects/engineering",
+      "prompts": 124
+    },
+    {
+      "cwd": "/Users/devanmcgeer/Desktop/personal/UOL/CM1015 Computational Mathematics",
+      "prompts": 96
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects",
+      "prompts": 16
+    },
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects",
+      "prompts": 12
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/meta/gym",
+      "prompts": 11
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/incubator/sheppy",
+      "prompts": 10
+    },
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects/mono",
+      "prompts": 7
+    },
+    {
+      "cwd": "/Users/devanmcgeer/Desktop/personal/UOL",
+      "prompts": 4
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/thinking",
+      "prompts": 2
+    }
+  ],
+  "delta": {
+    "vs": "2026-12-14",
+    "cost_pct": -91.2,
+    "tokens_pct": -93.6,
+    "tool_calls_pct": -93.1
+  },
+  "watch": [
+    "cost $79.70 vs $910.31 last week (-91.2%)",
+    "tool_calls 1145 vs 16523 last week (-93.1%)",
+    "bash/main error rate 16/133 (12.0%) vs 49/661 (7.4%) last week"
+  ],
+  "signals": {
+    "window": {
+      "start": "2026-12-14T07:29:21Z",
+      "end": "2026-12-21T07:29:21Z"
+    },
+    "attention": {
+      "available": true,
+      "log_since": "2026-09-14"
+    },
+    "shell": {
+      "available": true,
+      "window": {
+        "total": 201,
+        "bulk_stamped": 0,
+        "commands": {
+          "k": 22,
+          "git": 19,
+          "helm": 18,
+          "kubectl": 18,
+          "cd": 15,
+          "tailscale": 11,
+          "mise": 10,
+          "clear": 7,
+          "curl": 6,
+          "omp": 5,
+          "for": 4,
+          "tofu": 4,
+          "vim": 4,
+          "which": 3
+        },
+        "subcommands": {
+          "k get": 13,
+          "git checkout": 12,
+          "mise run": 8,
+          "k config": 7,
+          "git pull": 6
+        },
+        "editors": {
+          "vim": 4
+        }
+      },
+      "lifetime": {
+        "note": "whole history file, untimed",
+        "total": 17421,
+        "commands": {
+          "git": 3000,
+          "jj": 1979,
+          "tofu": 1741,
+          "cd": 1401,
+          "mise": 1015,
+          "k": 954,
+          "omp": 925,
+          "la": 731,
+          "vim": 693,
+          "kubectl": 597,
+          "aws": 425,
+          "brew": 386,
+          "claude": 279,
+          "docker": 193,
+          "hum": 134,
+          "curl": 133,
+          "helmfile": 119,
+          "rm": 97,
+          "helm": 80,
+          "pnpm": 70,
+          "export": 68,
+          "pup": 62,
+          "ls": 61,
+          "coderabbit": 55,
+          "tailscale": 53
+        },
+        "subcommands": {
+          "tofu plan": 893,
+          "git pull": 693,
+          "mise run": 681,
+          "git status": 609,
+          "git checkout": 480,
+          "k get": 475,
+          "jj git": 429,
+          "tofu apply": 364,
+          "git fetch": 321,
+          "jj st": 302,
+          "tofu init": 292,
+          "jj bookmark": 276,
+          "git push": 261,
+          "k config": 245,
+          "kubectl get": 215,
+          "jj new": 160,
+          "git rebase": 157,
+          "omp update": 141,
+          "mise tasks": 134,
+          "brew upgrade": 118,
+          "aws sso": 98,
+          "git branch": 77,
+          "k logs": 71,
+          "git diff": 67,
+          "kubectl logs": 67
+        },
+        "editors": {
+          "vim": 693,
+          "code": 44,
+          "nvim": 2,
+          "vi": 1
+        }
+      }
+    }
+  }
+}

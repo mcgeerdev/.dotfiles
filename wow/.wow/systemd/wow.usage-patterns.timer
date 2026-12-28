@@ -1,8 +1,8 @@
 [Unit]
-Description=WOW monthly usage behaviour patterns, 1st of the month 09:30
+Description=WOW monthly usage behaviour patterns, daily 09:30 until the month has them
 
 [Timer]
-OnCalendar=*-*-01 09:30:00
+OnCalendar=*-*-* 09:30:00
 OnStartupSec=1min
 Persistent=true
 

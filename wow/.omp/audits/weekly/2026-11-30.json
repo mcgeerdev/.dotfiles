@@ -1,0 +1,450 @@
+{
+  "date": "2026-11-30",
+  "window_days": 7,
+  "totals": {
+    "cost": 313.02,
+    "tokens": 1078363827,
+    "messages": 7254,
+    "tool_calls": 6512,
+    "prompts": 382,
+    "api_errors": 32
+  },
+  "by_project": [
+    {
+      "folder": "-didx.projects-mono",
+      "agent_type": "advisor",
+      "msgs": 2282,
+      "cost": 92.99,
+      "tokens": 429046419
+    },
+    {
+      "folder": "-didx.projects",
+      "agent_type": "advisor",
+      "msgs": 2276,
+      "cost": 66.81,
+      "tokens": 300724901
+    },
+    {
+      "folder": "-didx.projects",
+      "agent_type": "main",
+      "msgs": 727,
+      "cost": 47.43,
+      "tokens": 107963340
+    },
+    {
+      "folder": "-didx.projects-mono",
+      "agent_type": "main",
+      "msgs": 673,
+      "cost": 45.28,
+      "tokens": 104716544
+    },
+    {
+      "folder": "-devan.projects-meta-symorphic",
+      "agent_type": "subagent",
+      "msgs": 335,
+      "cost": 24.71,
+      "tokens": 29240832
+    },
+    {
+      "folder": "-didx.projects",
+      "agent_type": "subagent",
+      "msgs": 402,
+      "cost": 15.22,
+      "tokens": 52832694
+    },
+    {
+      "folder": "-devan.projects-meta-symorphic",
+      "agent_type": "main",
+      "msgs": 147,
+      "cost": 9.43,
+      "tokens": 27478850
+    },
+    {
+      "folder": "-devan.projects-meta-bible_study",
+      "agent_type": "main",
+      "msgs": 76,
+      "cost": 4.77,
+      "tokens": 6679053
+    },
+    {
+      "folder": "-devan.projects-meta-symorphic",
+      "agent_type": "advisor",
+      "msgs": 173,
+      "cost": 2.98,
+      "tokens": 12667101
+    },
+    {
+      "folder": "-didx.projects-tofu-sites-cloudapi-dev",
+      "agent_type": "main",
+      "msgs": 29,
+      "cost": 1.6,
+      "tokens": 2578598
+    },
+    {
+      "folder": "-devan.projects-meta-bible_study",
+      "agent_type": "advisor",
+      "msgs": 80,
+      "cost": 0.94,
+      "tokens": 1741475
+    },
+    {
+      "folder": "-didx.projects-mono",
+      "agent_type": "subagent",
+      "msgs": 35,
+      "cost": 0.67,
+      "tokens": 2171563
+    },
+    {
+      "folder": "-didx.projects-tofu-sites-cloudapi-dev",
+      "agent_type": "advisor",
+      "msgs": 18,
+      "cost": 0.19,
+      "tokens": 521980
+    },
+    {
+      "folder": "-Desktop-personal-UOL",
+      "agent_type": "main",
+      "msgs": 1,
+      "cost": 0.0,
+      "tokens": 477
+    }
+  ],
+  "by_model": [
+    {
+      "model": "gpt-6-sol",
+      "msgs": 4765,
+      "cost": 157.03
+    },
+    {
+      "model": "claude-opus-5-5",
+      "msgs": 1531,
+      "cost": 109.72
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "msgs": 734,
+      "cost": 38.79
+    },
+    {
+      "model": "claude-sonnet-5",
+      "msgs": 65,
+      "cost": 7.22
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "msgs": 77,
+      "cost": 0.21
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "msgs": 80,
+      "cost": 0.04
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "msgs": 2,
+      "cost": 0.01
+    }
+  ],
+  "tools": [
+    {
+      "tool": "read",
+      "agent_type": "advisor",
+      "calls": 3988,
+      "errors": 31
+    },
+    {
+      "tool": "read",
+      "agent_type": "subagent",
+      "calls": 527,
+      "errors": 1
+    },
+    {
+      "tool": "bash",
+      "agent_type": "main",
+      "calls": 420,
+      "errors": 33
+    },
+    {
+      "tool": "read",
+      "agent_type": "main",
+      "calls": 235,
+      "errors": 2
+    },
+    {
+      "tool": "bash",
+      "agent_type": "subagent",
+      "calls": 212,
+      "errors": 44
+    },
+    {
+      "tool": "eval",
+      "agent_type": "main",
+      "calls": 208,
+      "errors": 11
+    },
+    {
+      "tool": "grep",
+      "agent_type": "subagent",
+      "calls": 186,
+      "errors": 3
+    },
+    {
+      "tool": "grep",
+      "agent_type": "main",
+      "calls": 127,
+      "errors": 2
+    },
+    {
+      "tool": "edit",
+      "agent_type": "main",
+      "calls": 106,
+      "errors": 9
+    },
+    {
+      "tool": "eval",
+      "agent_type": "subagent",
+      "calls": 96,
+      "errors": 5
+    },
+    {
+      "tool": "wait",
+      "agent_type": "main",
+      "calls": 64,
+      "errors": 0
+    },
+    {
+      "tool": "advise",
+      "agent_type": "advisor",
+      "calls": 59,
+      "errors": 0
+    },
+    {
+      "tool": "edit",
+      "agent_type": "subagent",
+      "calls": 44,
+      "errors": 6
+    },
+    {
+      "tool": "grep",
+      "agent_type": "advisor",
+      "calls": 41,
+      "errors": 0
+    },
+    {
+      "tool": "write",
+      "agent_type": "main",
+      "calls": 39,
+      "errors": 0
+    },
+    {
+      "tool": "glob",
+      "agent_type": "advisor",
+      "calls": 31,
+      "errors": 5
+    },
+    {
+      "tool": "write",
+      "agent_type": "subagent",
+      "calls": 30,
+      "errors": 0
+    },
+    {
+      "tool": "task",
+      "agent_type": "main",
+      "calls": 22,
+      "errors": 0
+    },
+    {
+      "tool": "todo",
+      "agent_type": "main",
+      "calls": 17,
+      "errors": 0
+    },
+    {
+      "tool": "wait",
+      "agent_type": "subagent",
+      "calls": 17,
+      "errors": 1
+    }
+  ],
+  "top_sessions": [
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-mono/2026-11-26T11-53-11-217Z_01a217b3-d531-7353-9614-4ea704be5191/__advisor.doctrine.jsonl",
+      "cost": 85.24
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects/2026-11-25T07-25-08-424Z_01a21198-11c8-7726-8715-941506d5139b/__advisor.doctrine.jsonl",
+      "cost": 62.45
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects/2026-11-25T07-25-08-424Z_01a21198-11c8-7726-8715-941506d5139b.jsonl",
+      "cost": 26.73
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-mono/2026-11-26T11-53-11-217Z_01a217b3-d531-7353-9614-4ea704be5191.jsonl",
+      "cost": 23.66
+    },
+    {
+      "session_file": "/Users/devanmcgeer/.omp/agent/sessions/-didx.projects-mono/2026-11-25T07-25-08-424Z_01a21198-11c8-7726-8715-941506d5139b.jsonl",
+      "cost": 11.96
+    }
+  ],
+  "prompts_by_cwd": [
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects",
+      "prompts": 146
+    },
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects/mono",
+      "prompts": 127
+    },
+    {
+      "cwd": "/Users/devanmcgeer/Desktop/personal/UOL/CM1015 Computational Mathematics",
+      "prompts": 55
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/meta/bible_study",
+      "prompts": 22
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/incubator/sheppy",
+      "prompts": 14
+    },
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects/tofu/sites/cloudapi-dev",
+      "prompts": 12
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/meta/symorphic",
+      "prompts": 3
+    },
+    {
+      "cwd": "/Users/devanmcgeer/didx.projects/engineering",
+      "prompts": 2
+    },
+    {
+      "cwd": "/Users/devanmcgeer/devan.projects/meta",
+      "prompts": 1
+    }
+  ],
+  "delta": {
+    "vs": "2026-11-16",
+    "cost_pct": -39.8,
+    "tokens_pct": -25.7,
+    "tool_calls_pct": -38.5
+  },
+  "watch": [
+    "Top session cost $85.24 (-didx.projects-mono advisor.doctrine, 2026-11-26), up from $44.86 last week.",
+    "api_errors fell to 32 from 116 last week (-72.4%).",
+    "bash tool error rate for agent_type=subagent: 44/212 calls (20.8%), up from 38/217 (17.5%) last week."
+  ],
+  "signals": {
+    "window": {
+      "start": "2026-11-23T07:01:23Z",
+      "end": "2026-11-30T07:01:23Z"
+    },
+    "attention": {
+      "available": true,
+      "log_since": "2026-09-14"
+    },
+    "shell": {
+      "available": true,
+      "window": {
+        "total": 242,
+        "bulk_stamped": 0,
+        "commands": {
+          "cd": 37,
+          "k": 37,
+          "git": 32,
+          "omp": 28,
+          "mise": 14,
+          "tofu": 11,
+          "vim": 11,
+          "la": 8,
+          "clear": 7,
+          "curl": 5,
+          "kubectl": 3
+        },
+        "subcommands": {
+          "git pull": 14,
+          "k get": 12,
+          "k config": 11,
+          "mise run": 10,
+          "git status": 8,
+          "k logs": 7,
+          "git checkout": 6,
+          "tofu plan": 6,
+          "tofu apply": 3
+        },
+        "editors": {
+          "vim": 11
+        }
+      },
+      "lifetime": {
+        "note": "whole history file, untimed",
+        "total": 16748,
+        "commands": {
+          "git": 2938,
+          "jj": 1979,
+          "tofu": 1699,
+          "cd": 1330,
+          "mise": 976,
+          "k": 881,
+          "omp": 881,
+          "la": 723,
+          "vim": 678,
+          "kubectl": 569,
+          "aws": 406,
+          "brew": 362,
+          "claude": 279,
+          "docker": 193,
+          "hum": 134,
+          "helmfile": 117,
+          "rm": 92,
+          "curl": 86,
+          "pnpm": 70,
+          "export": 68,
+          "pup": 62,
+          "ls": 60,
+          "helm": 59,
+          "coderabbit": 55,
+          "az": 51
+        },
+        "subcommands": {
+          "tofu plan": 871,
+          "git pull": 662,
+          "mise run": 650,
+          "git status": 602,
+          "git checkout": 462,
+          "k get": 450,
+          "jj git": 429,
+          "tofu apply": 352,
+          "git fetch": 318,
+          "jj st": 302,
+          "tofu init": 286,
+          "jj bookmark": 276,
+          "git push": 259,
+          "kubectl get": 214,
+          "k config": 205,
+          "jj new": 160,
+          "git rebase": 157,
+          "omp update": 141,
+          "mise tasks": 131,
+          "brew upgrade": 113,
+          "aws sso": 93,
+          "git branch": 77,
+          "git diff": 67,
+          "kubectl logs": 67,
+          "tofu state": 65
+        },
+        "editors": {
+          "vim": 678,
+          "code": 44,
+          "nvim": 2,
+          "vi": 1
+        }
+      }
+    }
+  }
+}

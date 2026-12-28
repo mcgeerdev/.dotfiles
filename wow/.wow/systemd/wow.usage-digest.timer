@@ -1,8 +1,8 @@
 [Unit]
-Description=WOW weekly omp usage digest, Mondays 09:00
+Description=WOW weekly omp usage digest, daily 09:00 until the week has one
 
 [Timer]
-OnCalendar=Mon *-*-* 09:00:00
+OnCalendar=*-*-* 09:00:00
 OnStartupSec=1min
 Persistent=true
 

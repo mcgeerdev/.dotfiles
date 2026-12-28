@@ -1,0 +1,70 @@
+{
+  "month": "2026-11",
+  "weeks": [
+    "2026-11-02.json",
+    "2026-11-09.json",
+    "2026-11-16.json",
+    "2026-11-30.json"
+  ],
+  "patterns": [
+    {
+      "text": "Edit tool error rate (main) climbed across every week with usable data.",
+      "evidence": [
+        "2026-11-02: edit/main 1.8% (2/110)",
+        "2026-11-16: edit/main 6.3% (19/304)",
+        "2026-11-30: edit/main 8.5% (9/106)"
+      ]
+    },
+    {
+      "text": "Advisor-doctrine sessions placed 2 of the top-5 costliest sessions in every week with usable data.",
+      "evidence": [
+        "2026-11-02: -sc.projects advisor.doctrine $24.09 (2nd), -didx.projects-tofu advisor.doctrine $22.60 (3rd)",
+        "2026-11-16: -didx.projects-mono advisor.doctrine $44.86 (1st), -didx.projects-mono advisor.doctrine $25.64 (4th)",
+        "2026-11-30: -didx.projects-mono advisor.doctrine $85.24 (1st), -didx.projects advisor.doctrine $62.45 (2nd)"
+      ]
+    },
+    {
+      "text": "Project cost concentration shifted from sc.projects to didx.projects-mono over the month, and sc.projects dropped out of the weekly breakdown entirely by the last data week.",
+      "evidence": [
+        "2026-11-02: sc.projects (main+advisor+subagent) $139.14 of $206.97 total (67.2%); no didx.projects-mono rows present",
+        "2026-11-16: didx.projects-mono (main+advisor+subagent) $309.06 of $519.87 total (59.5%); sc.projects down to $95.76 (18.4%)",
+        "2026-11-30: didx.projects-mono (main+advisor+subagent) $138.94 of $313.02 total (44.4%); sc.projects absent from by_project"
+      ]
+    },
+    {
+      "text": "Bash error rates diverged by agent type: main's rate fell every week while subagent's stayed flat-to-rising.",
+      "evidence": [
+        "2026-11-02: bash/main 10.5% (52/497) vs bash/subagent 17.9% (33/184)",
+        "2026-11-16: bash/main 9.1% (151/1662) vs bash/subagent 17.5% (38/217)",
+        "2026-11-30: bash/main 7.9% (33/420) vs bash/subagent 20.8% (44/212)"
+      ]
+    },
+    {
+      "text": "Two separate digest data-capture failures hit November: one week recorded all-zero stats, another has no digest at all.",
+      "evidence": [
+        "2026-11-09: totals all zero (cost $0, tokens 0, messages 0, tool_calls 0) despite 370 prompts still logged via history.db; watch notes the stats.db collector wrote nothing",
+        "2026-11-23: no weekly digest file exists for this date (confirmed via directory listing of wow/.omp/audits/weekly), unlike every other week in the month"
+      ]
+    },
+    {
+      "text": "Opus lost the top-spend-model spot in the final data week as gpt-6-sol overtook it.",
+      "evidence": [
+        "2026-11-02: claude-opus-5-5 $111.95 (1237 msgs) is the top model",
+        "2026-11-16: claude-opus-5-5 $283.00 (3855 msgs) is the top model",
+        "2026-11-30: gpt-6-sol $157.03 (4765 msgs) overtakes claude-opus-5-5 $109.72 (1531 msgs)"
+      ]
+    }
+  ],
+  "month_over_month": [
+    "Edit tool error rate kept rising past September's climb (5.9%->7.8%), restarting at 1.8% and reaching 8.5% by November's last data week.",
+    "Advisor-doctrine's top-5 placement held at 3 of 3 usable weeks, slightly stronger than September's 4 of 5.",
+    "Opus's cost lead broke a second time: gpt-6-sol overtook it in November's last week ($157.03 vs $109.72), echoing September week-one's gpt-5.6-sol vs opus flip ($907.38 vs $581.61).",
+    "Cost concentration handed off entirely between two project families (sc.projects to didx.projects-mono), unlike September's single-family (tofu) share decline.",
+    "Digest data integrity worsened: September's issue was an overlap/double-count between two weeks; November lost a week outright (zero stats on 11-09, no file for 11-23)."
+  ],
+  "questions": [
+    "Can the 2026-11-09 stats.db outage (zero totals, 370 prompts via history.db) be backfilled, and what caused the collector to stop writing?",
+    "Why is the 2026-11-23 digest missing entirely, and was a retry ever scheduled after the wow-worktree fetch failure?",
+    "What's driving edit/main's two-month error climb (September 5.9%->7.8%, November 1.8%->8.5%) - one project, one session, or a tooling regression?"
+  ]
+}
