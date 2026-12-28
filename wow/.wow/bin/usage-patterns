@@ -33,7 +33,7 @@ exec "$HOME/.wow/bin/attn-run" \
   bash -c '
     set -euo pipefail
     wt="$HOME/.dotfiles-release"
-    omp -p --cwd "$wt" --model anthropic/claude-sonnet-5 --max-time 30m \
+    omp -p --cwd "$wt" --model anthropic/claude-sonnet-5-6 --max-time 30m \
       --approval-mode yolo --config "$WOW_OMP_CONF" \
       "Read skill://usage-audit/patterns.md and follow it exactly. Report month $WOW_MONTH."
     cd "$wt"
