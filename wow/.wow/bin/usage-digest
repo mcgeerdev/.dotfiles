@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # usage-digest — headless weekly omp usage digest, committed to the
-# release branch. Mondays 09:00 + a login/boot catch-up (launchd runs a
+# release branch. Daily 09:00 + a login/boot catch-up (launchd runs a
 # sleep-missed job at wake but skips powered-off ones; systemd's
-# Persistent=true covers those; the guard makes the extra firing a no-op
-# once this calendar week has a digest).
+# Persistent=true covers those). The guard makes every firing a no-op
+# once this calendar week has a digest.
 # This is also what keeps the release PR alive: even a week with no
 # improvements gets its digest commit, so the PR exists and has the
 # 7-day cadence.
@@ -23,20 +23,24 @@ wow_lock "$0" "$@"
 
 wt="$HOME/.dotfiles-release"
 
+# Exits when this calendar week has a digest. Goes by file name, not mtime:
+# checkout rewrites mtimes, and a Tuesday catch-up must not suppress next
+# Monday's run.
+skip_if_done() {
+  local monday
+  monday=$(wow_monday)
+  if ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
+      | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | grep -q .; then
+    echo "usage-digest: digest for the week of $monday exists, skipping"
+    exit 0
+  fi
+}
+
 date=$(date +%F)
 prompt="Read skill://usage-audit/digest.md and follow it exactly."
 backfill=""
 case "${1:-}" in
-  "")
-    # Guard by file name, not mtime: checkout rewrites mtimes, and a
-    # Tuesday catch-up must not suppress next Monday's run.
-    monday=$(wow_monday)
-    if ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
-        | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | grep -q .; then
-      echo "usage-digest: digest for the week of $monday exists, skipping"
-      exit 0
-    fi
-    ;;
+  "") skip_if_done ;;
   --force) ;;
   --as-of)
     date="${2:-}"
@@ -56,6 +60,8 @@ case "${1:-}" in
 esac
 
 "$HOME/.wow/bin/wow-worktree" >/dev/null || { echo "usage-digest: no worktree, skipping"; exit 0; }
+# The fetch may have brought in a digest another machine pushed this week.
+[[ -n ${1:-} ]] || skip_if_done
 
 exec "$HOME/.wow/bin/attn-run" \
   --id wow:usage-digest --title "wow · weekly usage digest $date" -- \
