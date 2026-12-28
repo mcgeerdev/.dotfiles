@@ -5,20 +5,19 @@ description: Start, message, watch and close omp agents in other Tern tabs. Use 
 
 # Agents in Tern tabs
 
-These commands are current for tern 0.9.44, so you don't need `tern --help`. A block is one pane, and its id is what `send`, `capture`, `rename` and `close` take. `$TERN_PANE` holds your own block id when you run inside Tern.
+These commands are current for tern 1.0.6, so you don't need `tern --help`. A block is one pane, and its id is what `send`, `capture`, `rename` and `close` take. `$TERN_PANE` holds your own block id when you run inside Tern.
 
 ## Start an agent
 
 Put a long brief in a file and point the prompt at it. Then:
 
 ```sh
-tern new tab --cwd /abs/dir --keep-open --json -- \
-  /opt/homebrew/bin/omp --model anthropic/claude-opus-5-5 --thinking medium \
+tern new tab --cwd /abs/dir --keep-open --json -- /opt/homebrew/bin/omp \
   "Read @/abs/path/BRIEF.md and follow it. Report to block $TERN_PANE with tern send."
 ```
 
 - Use the absolute path. A bare `omp` resolves to `~/.local/bin/omp`, an abandoned 18.8.6 install. Both agents started that way on 2026-12-06 ran it, and `agent://` messages from the 19.x lead to them failed.
-- Use the model and thinking level the user names.
+- The agent starts on the `default` role in `config.yml`. Add `--model` and `--thinking` only when the user names them.
 - The output is `{"session": …, "tab": …, "block": …}`. Keep `block`.
 - Name the tab: `tern rename <block> "DR experiments (mono)"`.
 
