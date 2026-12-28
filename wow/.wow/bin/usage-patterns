@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # usage-patterns — headless monthly behaviour patterns from the weekly
-# digests, committed to the release branch. 1st of the month 09:30 + a
-# login/boot catch-up; the guard skips when the previous month's file
-# already exists. An explicit YYYY-MM argument bypasses the guard.
+# digests, committed to the release branch. Daily 09:30 + a login/boot
+# catch-up, so a failed run is retried the next day; the guard skips when
+# the previous month's file already exists. An explicit YYYY-MM argument
+# bypasses the guard, and is the only way to report an older month.
 #
-#   usage-patterns           oldest finished month without patterns
+#   usage-patterns           previous calendar month
 #   usage-patterns 2026-09   that month, even if already reported
 set -uo pipefail
 
