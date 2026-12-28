@@ -452,7 +452,8 @@ bumped item cannot go stale again until it is cleared.
 A dashboard only works on somebody who is looking at it. attentiond is the
 other half, and on this machine it is the only thing allowed to interrupt you:
 `[notify] route = "system"` posts to macOS Notification Center through
-`terminal-notifier`, and Herdr's own toasts and sounds are off.
+`terminal-notifier`; on Linux the route depends on attentiond's own Linux
+support, which this repository does not configure. Herdr's own toasts and sounds are off.
 
 The route matters because Herdr's `[ui.toast] delivery` is one switch over
 everything Herdr shows, socket calls included. Silencing Herdr's agent toasts
@@ -582,7 +583,8 @@ is unaffected. This is the normal state of things, not a failure.
 
 ## WOW automation
 
-Four LaunchAgents audit omp usage and turn it into one weekly release PR.
+Four scheduled jobs (LaunchAgents on macOS, systemd user timers on Linux)
+audit omp usage and turn it into one weekly release PR.
 Agents commit and push; you merge the PR; everything after the merge is
 automatic.
 
@@ -593,16 +595,18 @@ automatic.
 | `wow.usage-patterns` | `bin/usage-patterns` | daily 09:30 | monthly patterns JSON plus the dashboard `summary.json` (sonnet) for the oldest finished month that has none, so a failed run is retried the next day |
 | `wow.wow-sync` | `bin/wow-sync` | daily 10:00 | after a merge: fast-forward `~/.dotfiles` to `origin/main`, reinstall the other three agents. Linking stays manual (`~/.dotfiles/install.sh`) |
 
-Every job also has `RunAtLoad`, so it fires at login. launchd runs a job
+Every job also fires at login or boot (`RunAtLoad` on macOS,
+`OnStartupSec=1min` on Linux). launchd runs a job
 missed during sleep at the next wake but drops one missed while the machine
-was off; the login firing covers that. Each script checks first whether its
+was off; the startup firing covers that, and on Linux `Persistent=true`
+also replays a missed run. Each script checks first whether its
 work is already done (a digest dated this calendar week, month already
 reported, improvements committed since the digest, `main` current) and
 exits without posting anything. Real runs go through `attn-run`, so they
 show on the dashboard and as a notification, but only while attentiond is
 up. It is started by hand (see Still manual), so a catch-up run at login
 usually finishes before it exists and its event is dropped. The launchd
-log is the record that always exists.
+log (macOS) or journal (Linux) is the record that always exists.
 
 Two branches, one per author:
 
@@ -632,7 +636,8 @@ Two branches, one per author:
 Outputs, on the release branch: `wow/.omp/audits/weekly/YYYY-MM-DD.json`,
 `wow/.omp/audits/patterns/YYYY-MM.json` and `patterns/summary.json`. The
 instructions are `skill://usage-audit/{digest,patterns,improve}.md`. Logs go
-to `~/Library/Logs/wow.<job>.log`. The jobs run omp with
+to `~/Library/Logs/wow.<job>.log` on macOS and to the journal on Linux
+(`journalctl --user -u wow.<job>`). The jobs run omp with
 `--config omp-headless.yml`, which turns the advisor off: it reviews
 interactive turns, and here the PR review does that job.
 
@@ -661,16 +666,28 @@ Backfill oldest first, so each digest's `delta` compares against the week
 before it.
 
 ```bash
-make digest-install    # copy the plists into ~/Library/LaunchAgents and load them
-make digest-status     # state and last exit code per job
-make digest-run        # kickstart a job now; also patterns-run, improve-run, sync-run
+make digest-install    # install and start the schedules (LaunchAgents or systemd timers)
+make digest-status     # state and last exit code per job (Linux: next run, last result)
+make digest-run        # start a job now; also patterns-run, improve-run, sync-run
 make digest-uninstall
 ```
 
-The plists are copied, not stowed: launchd's handling of symlinked plists
-varies by macOS version. `wow-sync` reinstalls with `WOW_SKIP=wow.wow-sync`,
-because booting out its own label would kill it mid-run. It fails loudly if
-`main` has local commits, since nothing but release merges should land there.
+On macOS the plists are rendered into `~/Library/LaunchAgents` with `@HOME@`
+replaced by `$HOME`, and copied, not stowed: launchd's handling of symlinked
+plists varies by macOS version. On Linux the `systemd/` units are copied into
+`${XDG_CONFIG_HOME:-~/.config}/systemd/user` and each `.timer` is enabled with
+`systemctl --user enable --now`. Each timer has `Persistent=true` and
+`OnStartupSec=1min`, the equivalents of launchd's wake catch-up and
+`RunAtLoad`. `wow-sync` reinstalls with `WOW_SKIP=wow.wow-sync`: on macOS,
+booting out its own job would kill it mid-run; on Linux, the skip only leaves
+its own units unchanged. It fails loudly if `main` has local commits, since
+nothing but release merges should land there.
+
+**Enable these on one machine only.** Every job pushes to the one shared
+`release/next` branch, and the digest reads the omp stats of the machine it
+runs on, so two machines would fight over the branch and each digest would
+cover only half the usage. On the other machine, leave `make digest-install`
+unrun.
 
 ## Still manual
 
@@ -695,8 +712,8 @@ Nine files here are new: `Makefile`, `README.md`, `dynacat/.gitignore`,
 `dynacat/config/stale.yml`, `dynacat/config/internet.yml`. Delete those, and
 `~/.dotfiles/wow/.attn/config.toml` with the `~/.attn` link stow made for it.
 
-The WOW automation adds `launchd/`, `dynacat/config/wow.yml`,
-`omp-headless.yml`, `bin/wow-worktree`, `bin/usage-digest`,
+The WOW automation adds `launchd/`, `systemd/`, `dynacat/config/wow.yml`,
+`omp-headless.yml`, `bin/wow-worktree`, `bin/wow-lib.sh`, `bin/usage-digest`,
 `bin/usage-patterns`, `bin/wow-improve`, `bin/wow-signals` and
 `bin/wow-sync`. Run
 `make digest-uninstall` first, then

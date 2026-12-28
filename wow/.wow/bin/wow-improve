@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
 # wow-improve — weekly way-of-work changes on the release branch, PR body
-# refresh. Mondays 09:45 + RunAtLoad; guard: only runs when this calendar
+# refresh. Mondays 09:45 + a login/boot catch-up; guard: only runs when this calendar
 # week has a committed digest that no improve pass has handled yet.
 # `wow-improve --force` runs again on the same digest.
 set -uo pipefail
 
-# Homebrew first: ~/.local/bin holds an abandoned omp install that would
-# shadow Homebrew's. mise shims last: gitleaks (pre-commit hook) lives
-# only there, and an inactive shim such as gh must not shadow Homebrew's.
-export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+. "$(dirname "$0")/wow-lib.sh"
 
-# One WOW job at a time. RunAtLoad fires all four at login; they share the
+# One WOW job at a time. The startup catch-up fires all four; they share the
 # release worktree, and wow-sync's reinstall would kill a job mid-run.
-# lockf re-runs this script holding the lock, so guards see finished work.
-[[ -n ${WOW_LOCKED:-} ]] || WOW_LOCKED=1 exec lockf -k -t 7200 "$HOME/Library/Caches/wow-jobs.lock" "$0" "$@"
+# wow_lock re-runs this script holding the lock, so guards see finished work.
+wow_lock "$0" "$@"
 
 wt=$("$HOME/.wow/bin/wow-worktree") || { echo "wow-improve: no worktree, skipping"; exit 0; }
 
 # Guards go by file name and commit time, not mtime: checkout rewrites
 # mtimes, and the week starts on Monday whatever day the digest ran.
-monday=$(date -v-"$(( $(date +%u) - 1 ))"d +%F)
+monday=$(wow_monday)
 newest=$(ls "$wt/wow/.omp/audits/weekly" 2>/dev/null \
   | awk -v m="$monday.json" '/^[0-9-]+\.json$/ && $0 >= m' | sort | tail -1)
 if [[ -z "$newest" ]]; then
@@ -36,7 +33,7 @@ fi
 # commit check covers a lost marker. Ancestry, not commit time, decides
 # what came after the digest. --first-parent skips your own feat/fix
 # commits that arrive with a merge from main.
-marker="$HOME/Library/Caches/wow-improve.done"
+marker="$WOW_CACHE/wow-improve.done"
 if [[ "${1:-}" != "--force" ]] && { [[ "$(cat "$marker" 2>/dev/null)" == "$newest" ]] \
   || [[ -n $(git -C "$wt" log --first-parent "$digest_sha..HEAD" \
     --grep='^\(feat\|fix\)(' --oneline 2>/dev/null) ]]; }; then

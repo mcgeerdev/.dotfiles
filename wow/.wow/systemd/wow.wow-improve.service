@@ -1,0 +1,6 @@
+[Unit]
+Description=WOW weekly way-of-work improvements
+
+[Service]
+Type=oneshot
+ExecStart=%h/.wow/bin/wow-improve

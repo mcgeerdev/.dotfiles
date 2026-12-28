@@ -1,6 +1,6 @@
 # Weekly way-of-work release
 
-You are working in `/Users/devanmcgeer/.dotfiles-release`, a git worktree
+You are working in `~/.dotfiles-release`, a git worktree
 checked out on `release/next`. Change the user's way of work where the
 audits show it would help, commit every change here, and write the
 release PR body: a changelog of what you changed and suggestions for
@@ -44,9 +44,8 @@ the `claude` and `pkms` submodules:
 - New skills go straight into `wow/.omp/agent/skills/<name>/SKILL.md`,
   complete and usable, when the transcripts show the same procedure
   repeated by hand.
-- Terminal and shell: `wow/.config/ghostty`, `wow/.config/wezterm`,
-  `wow/.config/starship.toml`, `wow/.zshrc` (aliases, functions and
-  completions for what the shell counts show typed by hand).
+- Terminal and shell: `wow/.config/starship.toml`, `wow/.zshrc` (aliases,
+  functions and completions for what the shell counts show typed by hand).
 - Editor: `wow/.config/nvim`. The owner uses Neovim less and less; change
   it only to fix something broken, not to add features.
 - Dashboard and attention: `wow/.attn/config.toml`, `wow/.wow/dynacat`,

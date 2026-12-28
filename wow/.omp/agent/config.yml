@@ -4,7 +4,7 @@ symbolPreset: unicode
 theme:
   dark: matrix
   light: matrix
-setupVersion: 2
+setupVersion: 3
 modelRoles:
   advisor: openai-codex/gpt-6-sol:high
   commit: anthropic/claude-haiku-4-5:low
@@ -58,6 +58,7 @@ retry:
   fallbackChains:
     # Keep reviews going when the ChatGPT Plus quota runs out.
     advisor:
+      - anthropic/claude-haiku-5-5:medium
       - anthropic/claude-sonnet-5:medium
 bashInterceptor:
   enabled: true
@@ -110,6 +111,9 @@ bashInterceptor:
       flags: m
       message: "`git push --force`/`-f` is blocked — use `--force-with-lease` or ask the User."
     - pattern: \bgit\s+reset\b.*--hard\b
+      tool: bash
+      flags: m
+      message: "`git reset --hard` is blocked by policy — ask the User before discarding work."
     - pattern: "(?:^|[;&|]+\\s*)gh\\s+pr\\s+merge(?:\\s|$)"
       tool: bash
       flags: m
@@ -122,9 +126,6 @@ bashInterceptor:
       tool: bash
       flags: m
       message: "Pushing to the default branch is blocked. Push a feature branch and open a PR."
-      tool: bash
-      flags: m
-      message: "`git reset --hard` is blocked by policy — ask the User before discarding work."
     - pattern: "(?:^|[;&|]+\\s*)gh\\s+(?:run\\s+watch\\b|pr\\s+checks\\b[^;&|\\n]*--watch\\b)|\\bsleep\\s+\\d+\\s*(?:;|&&)\\s*gh\\s+pr\\s+checks\\b"
       tool: github
       flags: m
@@ -132,7 +133,7 @@ bashInterceptor:
 github:
   enabled: true
 secrets:
-  enabled: true
+  enabled: on
 advisor:
   enabled: true
 ttsr:
@@ -168,11 +169,21 @@ statusLine:
       format: 24h
       showSeconds: false
   compactThinkingLevel: true
-hideThinkingBlock: true
+hideThinkingBlock: false
 display:
   shimmer: disabled
-  showTokenUsage: true
   smoothStreaming: false
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 tui:
   textSizing: false
   tight: true
@@ -182,12 +193,13 @@ shellMinimizer:
 live:
   voice: vale
 tts:
-  localVoice: am_puck
+  localVoice: easton
 speech:
-  voice: bm_george
+  voice: edwin
 interruptMode: immediate
 codexResets:
-  autoRedeem: "no"
+  autoRedeem5h: no
+  autoRedeemWeekly: no
 # ~/.omp/wt sits inside ~/.dotfiles, and APFS cannot clone a repository
 # into its own subtree, so isolated workers there fail with EINVAL.
 worktree:

@@ -74,4 +74,4 @@ return {
 - Uses Rose Pine colorscheme in dawn (light) variant
 - Treesitter for syntax highlighting with Go, Lua, and other languages
 - Background setting configured for light mode
-- Font size managed through WezTerm terminal configuration
+- Font size comes from the terminal, not from Neovim

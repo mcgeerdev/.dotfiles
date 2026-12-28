@@ -14,6 +14,8 @@
 set -euo pipefail
 export LC_ALL=C
 
+. "$(dirname "$0")/wow-lib.sh"
+
 attn_log="$HOME/.local/state/attentiond/attentiond.log"
 zsh_hist="$HOME/.zsh_history"
 
@@ -22,7 +24,7 @@ case "${1:-}" in
   --as-of)
     [[ ${2:-} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || {
       echo "wow-signals: --as-of needs YYYY-MM-DD" >&2; exit 2; }
-    end=$(( $(date -j -u -f '%F %T' "$2 00:00:00" +%s) + 86400 )) ;;
+    end=$(( $(wow_epoch_utc_day "$2") + 86400 )) ;;
   *) echo "usage: wow-signals [--as-of YYYY-MM-DD]" >&2; exit 2 ;;
 esac
 start=$(( end - 7 * 86400 ))
@@ -33,8 +35,8 @@ start=$(( end - 7 * 86400 ))
 # not a quiet week, so it reports unavailable rather than empty counts.
 attention() {
   [[ -r $attn_log ]] || { jq -n '{available: false, reason: "no log"}'; return; }
-  awk -v s="$(date -r "$start" +%Y-%m-%dT%H:%M:%S)" \
-      -v e="$(date -r "$end" +%Y-%m-%dT%H:%M:%S)" '
+  awk -v s="$(wow_fmt_epoch "$start" %Y-%m-%dT%H:%M:%S)" \
+      -v e="$(wow_fmt_epoch "$end" %Y-%m-%dT%H:%M:%S)" '
     function kv(k,   m) {
       if (match($0, " " k "=(\"[^\"]*\"|[^ ]+)")) {
         m = substr($0, RSTART + length(k) + 2, RLENGTH - length(k) - 2)
@@ -158,5 +160,5 @@ shell() {
 }
 
 jq -n --argjson a "$(attention)" --argjson z "$(shell)" \
-  --arg s "$(date -u -r "$start" +%FT%TZ)" --arg e "$(date -u -r "$end" +%FT%TZ)" \
+  --arg s "$(wow_fmt_epoch_utc "$start" %FT%TZ)" --arg e "$(wow_fmt_epoch_utc "$end" %FT%TZ)" \
   '{window: {start: $s, end: $e}, attention: $a, shell: $z}'

@@ -1,0 +1,20 @@
+# Ghostty settings for Linux only — stowed from wow-linux/ to
+# ~/.config/ghostty/os, which the shared config loads with `config-file = ?os`.
+# Loaded after the shared file, so a key set here wins.
+#
+# There is no herdr chord layer here. Omarchy's Hyprland binds Super+W and most
+# other Super chords before they reach a window, so the macOS Cmd bindings have
+# no Linux twin; herdr's prefix bindings (Ctrl+B, then the key) work the same
+# in both places.
+
+# Fixes general slowness under Hyprland, carried over from Omarchy's default
+# config: https://github.com/ghostty-org/ghostty/discussions/3224
+async-backend = epoll
+
+# GTK chrome that matches the rest of the desktop.
+window-theme = ghostty
+gtk-toolbar-style = flat
+
+# The X11 clipboard chords Linux users expect.
+keybind = shift+insert=paste_from_clipboard
+keybind = control+insert=copy_to_clipboard

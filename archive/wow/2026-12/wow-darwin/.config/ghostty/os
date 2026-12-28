@@ -1,0 +1,64 @@
+# Ghostty settings for macOS only — stowed from wow-darwin/ to
+# ~/.config/ghostty/os, which the shared config loads with `config-file = ?os`.
+# Loaded after the shared file, so a key set here wins.
+
+# Panes, splits, tabs and workspaces all belong to herdr now, so Ghostty gives
+# up the Cmd chords below and the keypress is encoded and sent to the pty,
+# where herdr's own [keys] table picks it up (~/.wow/herdr/config.toml).
+# Background: https://dev.to/oronbz/making-ghostty-and-herdr-share-one-keyboard-4p0g
+#
+# Ghostty binds digits twice, once as the character and once as the physical
+# key, so `cmd+1` and `cmd+digit_1` both need removing. There is no
+# `cmd+digit_9` default because `cmd+9` is `last_tab`, not `goto_tab:9`.
+# Check what survives with `ghostty +show-config | grep '^keybind = super'`.
+keybind = cmd+t=unbind
+keybind = cmd+w=unbind
+keybind = cmd+d=unbind
+keybind = cmd+shift+d=unbind
+keybind = cmd+[=unbind
+keybind = cmd+]=unbind
+keybind = cmd+shift+[=unbind
+keybind = cmd+shift+]=unbind
+keybind = cmd+1=unbind
+keybind = cmd+digit_1=unbind
+keybind = cmd+2=unbind
+keybind = cmd+digit_2=unbind
+keybind = cmd+3=unbind
+keybind = cmd+digit_3=unbind
+keybind = cmd+4=unbind
+keybind = cmd+digit_4=unbind
+keybind = cmd+5=unbind
+keybind = cmd+digit_5=unbind
+keybind = cmd+6=unbind
+keybind = cmd+digit_6=unbind
+keybind = cmd+7=unbind
+keybind = cmd+digit_7=unbind
+keybind = cmd+8=unbind
+keybind = cmd+digit_8=unbind
+keybind = cmd+9=unbind
+
+# herdr also answers alt+1..9 (workspaces), cmd+ctrl+h/j/k/l (pane focus) and
+# cmd+b (sidebar). None of those has a Ghostty default, so there is nothing
+# to unbind here; they already fall through to the pty.
+#
+# Workspaces deliberately avoid cmd+shift+1..9: macOS claims cmd+shift+3, +4
+# and +5 for screenshots at system level, so those chords take a screenshot
+# and never reach herdr. Verified by firing them at a live surface.
+
+# Clear the focused herdr pane. Ghostty's own `clear_screen` returns early
+# while the alternate screen is active, which is always the case under herdr,
+# and herdr 0.9 has no clear action to bind. Sending FF (Ctrl+L) hands the job
+# to the shell or agent running in the pane, which is what actually owns the
+# screen. This also replaces the default, so the key can no longer fall
+# through and type a literal "k".
+keybind = cmd+k=text:\x0c
+
+# Ghostty tabs still exist for non-herdr windows, but cmd+t now belongs to
+# herdr, so new Ghostty tabs move to cmd+shift+t. That slot held a second
+# `undo` binding, which cmd+z already provides.
+keybind = cmd+shift+t=new_tab
+
+# Option sends Alt chords instead of composing accented characters, which is
+# what nvim and other TUIs expect. herdr's alt+1..9 workspace switching
+# depends on this being true.
+macos-option-as-alt = true
