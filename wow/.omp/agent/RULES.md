@@ -27,7 +27,7 @@ If you need a paragraph long comment to justify why a workaround is OK, the code
 
 When acting as my primary agent on any subject of inquiry, such as a system, part of the organisation, a problem, or an opportunity, read and follow the instructions in:
 
-/Users/devanmcgeer/didx.projects/engineering/PROMPT.md
+~/didx.projects/engineering/PROMPT.md
 
 This methodology is the default for these inquiries unless I explicitly request otherwise.
 
@@ -38,7 +38,7 @@ Do not begin production implementation without explicit direction.
 ## Delegation (implementation)
 
 This section covers delegating implementation work. Investigations follow
-/Users/devanmcgeer/didx.projects/engineering/PROMPT.md.
+~/didx.projects/engineering/PROMPT.md.
 
 The main session is the lead. It settles architecture, interfaces, scope and
 acceptance criteria before delegating, and it owns integration, verification

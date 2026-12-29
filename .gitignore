@@ -17,6 +17,8 @@
 /wow/.omp/audits/.obsidian/
 /wow/.omp/agent/*.db
 /wow/.omp/agent/*.db-*
+/wow/.omp/agent/*.db.*
+/wow/.omp/agent/*.lock
 /wow/.omp/agent/blobs/
 /wow/.omp/agent/cache/
 /wow/.omp/agent/custom-session-files/

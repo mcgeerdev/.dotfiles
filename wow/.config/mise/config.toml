@@ -2,11 +2,19 @@
 # `mise use -g <tool>` writes here and the change is tracked. install.sh runs
 # `mise install`. What mise cannot install goes in Brewfile or packages/arch.txt.
 [tools]
+actionlint = "1.7.10"
+bun = "latest"
 carapace = "latest"
 fzf = "latest"
 gitleaks = "8.30.1"
 "github:caarlos0/timer" = "latest"
+go = "1.23.12"
+helm = "latest"
+helmfile = "latest"
 kubectl = "latest"
+node = "24.13.0"
 ripgrep = "latest"
+shellcheck = "0.11.0"
 starship = "latest"
 stylua = "latest"
+uv = "0.11.0"
