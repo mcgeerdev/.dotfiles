@@ -97,7 +97,7 @@ poll = "1m"
 # orgs = ["didx-xyz"]
 # mcgeerdev/.dotfiles is here for the weekly WOW release PR: it sits on the
 # Pull requests board until you merge it.
-repos = ["didx-xyz/tofu", "didx-xyz/mono", "mcgeerdev/.dotfiles"]
+repos = ["didx-xyz/tofu", "didx-xyz/mono", "didx-xyz/renovate-config", "mcgeerdev/.dotfiles"]
 
 # Reviews owed here go to the top of the queue, above everything except a
 # meeting about to start. tofu is the infrastructure authority repository: a
