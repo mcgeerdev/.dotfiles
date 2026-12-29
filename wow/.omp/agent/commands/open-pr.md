@@ -5,7 +5,6 @@ metadata:
     - git-commit
     - pr-house-style
     - unslop
-    - google-style
 ---
 
 If not already done:
@@ -20,9 +19,8 @@ Before writing anything, read and follow these skills:
 - skill://git-commit
 - skill://pr-house-style
 - skill://unslop
-- skill://google-style
 
-Pick the PR body format in the order skill://pr-house-style sets: the release format for `release/*` into `main`, then the repository's PR template when it has one, then the BLUF format. Never a template and BLUF together.
+Pick the PR body format in the order skill://pr-house-style sets: the release format for `release/*` into `main`, then the repository's PR template when it has one, then the default body (Core Intent and High-Level Changes). Never a template and the default body together. Run unslop over the body as the last pass.
 
 Keep PR Description **_FOCUSED_** and **_CONCISE_**
 

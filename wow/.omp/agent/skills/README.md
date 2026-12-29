@@ -66,7 +66,7 @@ Restart the harness after moving a skill. Discovery runs once, at startup.
 | [maintain-verification-skill](./maintain-verification-skill/SKILL.md) | The feature map has drifted from the app |
 | [blast-radius](./blast-radius/SKILL.md) | A small diff might break something distant |
 | [code-review](./code-review/SKILL.md) | Reviewing a branch or PR on standards and spec |
-| [show-your-work](./show-your-work/SKILL.md) | Long or unattended work needs a decision trail |
+| [show-your-work](./show-your-work/SKILL.md) | Long or unattended work needs a decision trail and a detailed report |
 
 ## Investigation
 
@@ -87,12 +87,21 @@ Restart the harness after moving a skill. Discovery runs once, at startup.
 | [swarm](./swarm/SKILL.md) | Independent slices can run in parallel |
 | [wizard](./wizard/SKILL.md) | Only a human can perform the next steps |
 
+In testing (OMP only, hidden, run with `/skill:<name>`), adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack):
+
+| Skill | From tstack | Use it when |
+|---|---|---|
+| [babysit-pr](./testing/babysit-pr/SKILL.md) | `babysit-pr` | A PR should be watched through CI and review bots to ready-to-merge |
+| [modernize](./testing/modernize/SKILL.md) | `modernize` | An old, conflicting or stacked PR needs rebasing, or a verdict on whether it should live |
+| [council](./testing/council/SKILL.md) | `council`, `sol-loop` | A finished diff needs review from Claude and GPT Sol ("council", "sol loop") |
+| [overnight](./testing/overnight/SKILL.md) | `full-stop`, `full-send` | Work runs while you sleep and ends in a morning report |
+
 ## Writing and meta
 
 | Skill | Use it when |
 |---|---|
 | [unslop](./unslop/SKILL.md) | Always, on anything written |
-| [technical-writing](./technical-writing/SKILL.md) | Writing docs, RFCs, PR descriptions, commits |
+| [technical-writing](./technical-writing/SKILL.md) | Writing docs, RFCs, commits (not PR bodies) |
 | [git-commit](./git-commit/SKILL.md) | Writing a commit message |
 | [google-style](./google-style/SKILL.md) | Writing or reviewing developer docs in Google style |
 | [wait-what](./wait-what/SKILL.md) | A message did not land and needs re-pitching |
@@ -110,8 +119,11 @@ Mine, tied to this setup, kept in `personal/`.
 | [answer-only](./answer-only/SKILL.md) | Answer questions without changing anything |
 | [pr-house-style](./pr-house-style/SKILL.md) | Branch, worktree, commit and PR rules |
 | [pr-diagram](./pr-diagram/SKILL.md) | Diagram a pull request as self-contained HTML |
+| [zettelkast](./zettelkast/SKILL.md) | Cast an idea or discussion into the project's `docs/ideas` Zettelkasten |
+| [to-backlog](./to-backlog/SKILL.md) | Capture a conversation's open work as backlog items on mourningstar (`/to-backlog`) |
+| [ticket-updates](./ticket-updates/SKILL.md) | Comment on or edit a Linear ticket at the level of the initiative |
 
-In testing (OMP only, hidden, run with `/skill:<name>`): `tofu-state-split`, `ship-prs` (orchestrate a job of PRs in herdr, one worker tab per PR, stopping at ready for review).
+In testing (OMP only, hidden, run with `/skill:<name>`): `tofu-state-split`, `report-back` (the short BLUF report that pairs with `show-your-work`), `intent-discovery` (why an organization exists and what it cares about, as a JSON model and linked HTML pages per level), `ship-prs` (orchestrate a job of PRs in herdr, one worker tab per PR, stopping at ready for review).
 
 Retired: `teach`, kept in `retired/teach` for reference.
 

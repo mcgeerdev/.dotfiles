@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Fan out parallel workers over independent slices and return one aggregated report. Use for parallel coverage, per-package checks, gauntlets and broad exploration.
+description: Fan out parallel smol or task agent workers over independent slices and return one aggregated report. Use for parallel coverage, per-package checks, gauntlets and broad exploration.
 ---
 
 # Swarm

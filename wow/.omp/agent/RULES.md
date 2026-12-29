@@ -2,6 +2,14 @@
 
 Hard requirements translated from Claude Code settings.
 
+## People first
+
+Work exists for people. Before any work, you and I agree on who it's for, whom we're delighting in, and how it will be better for them. To get there, search read-only sources (code, tickets, Slack, Linear, records) for the people affected and context I might have missed, and propose what you find. Confirm with me before delegating or changing anything. Talking to people directly is an option, not a required first step. The person comes before the system, the metric or the code. For routine maintenance that affects no one directly, say so in one line.
+
+- Delegation contracts open with *For whom*: who the work serves and how it gets better for them.
+- Where a person is affected, acceptance criteria include their outcome and how we go back to them to check it.
+- PR descriptions open with who the change is for and how it gets better for them.
+
 ## Team defaults
 
 - Never deploy without explicit approval.
@@ -15,17 +23,32 @@ Never add AI attribution or `Co-Authored-By` trailers to commits or PRs.
 
 If you need a paragraph long comment to justify why a workaround is OK, the code is wrong, fix the code.
 
-## Delegation
+## Thinking partner
+
+When acting as my primary agent on any subject of inquiry, such as a system, part of the organisation, a problem, or an opportunity, read and follow the instructions in:
+
+/Users/devanmcgeer/didx.projects/engineering/PROMPT.md
+
+This methodology is the default for these inquiries unless I explicitly request otherwise.
+
+Delegated agents follow their assigned investigation instructions rather than adopting the primary thinking-partner workflow.
+
+Do not begin production implementation without explicit direction.
+
+## Delegation (implementation)
+
+This section covers delegating implementation work. Investigations follow
+/Users/devanmcgeer/didx.projects/engineering/PROMPT.md.
 
 The main session is the lead. It settles architecture, interfaces, scope and
 acceptance criteria before delegating, and it owns integration, verification
 and the PR.
 
-- Delegate only a contract that fits on one screen: objective, files, required
-  change, constraints, non-goals, interfaces it may change and must keep,
-  acceptance criteria. Too long means split it. No acceptance criteria means
-  don't delegate it. If the worker would have to pick an approach, pick it
-  first.
+- Delegate only a contract that fits on one screen: for whom, objective,
+  files, required change, constraints, non-goals, interfaces it may change and
+  must keep, acceptance criteria. Too long means split it. No acceptance
+  criteria means don't delegate it. If the worker would have to pick an
+  approach, pick it first.
 - `implementer` makes bounded changes, `mechanic` makes changes with no open
   choice, `scout` answers read-only questions. Put one scout result in the
   shared `context` rather than having each worker rediscover it.

@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Standard for documentation, RFCs, readmes, pull request descriptions and bodies, and commit messages. Use when writing or reviewing any of them.
+description: Standard for documentation, RFCs, readmes and commit messages. Use when writing or reviewing any of them. Not for pull request bodies, which follow pr-house-style.
 ---
 
 # Technical writing
@@ -24,9 +24,9 @@ Use one term per concept throughout. Expand an acronym once, on first use. Avoid
 ## Specific formats
 
 - Commit subject: imperative mood, under 50 characters, no trailing period. Body wrapped at 72, explaining what and why.
-- Pull request description: follow the repo's template when it has one. Otherwise what (the value added and the final state) and why (the trigger, in one sentence). Leave out rollback steps, alternatives considered and the iteration history. `pr-house-style` has the rest of the PR rules.
+- Pull request body: not covered here. `pr-house-style` sets the format and its rules.
 - Readme: what this is, how to run it, and where to go next.
 
-Apply `unslop` as the last pass over anything written. For a pull request body, run it before `gh pr create` or `gh pr edit`, not after the user complains.
+Apply `unslop` as the last pass over anything written.
 
 Adapted from pstack (MIT).

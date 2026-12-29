@@ -12,24 +12,21 @@
 # specific file, whereas a top-level `instructions:` block is CONCATENATED
 # across every discovered file. Keeping the remit inside the entry therefore
 # yields exactly one advisor and one copy of these priorities everywhere.
+# ~/devan.projects/thinking/.omp/WATCHDOG.yaml replaces this entry with a
+# people-first remit for thinking-partner sessions.
 #
 # ONE advisor entry on purpose. Each entry is a separate advisor runtime with
-# its own transcript and token spend; two entries double advisor cost. The
-# 2026-07-29 usage audit measured the single advisor at 26.3% of 30-day spend,
-# so add a second entry only with a deliberate reason.
+# its own transcript and token spend. Audits measured the advisor at 26.3%
+# (2026-07-29) and 43.2% (2026-09-24) of 30-day spend.
 #
-# `model` pins this advisor to medium effort instead of inheriting
-# modelRoles.advisor (gpt-6-sol:high). The 2026-09-24 audit measured the
-# advisor at 43.2% of 30-day spend. `maxNotesPerUpdate` caps accepted
-# non-blocker notes per review at 2 (default 4); blockers are never capped.
+# `reviewMode: agent-end` (2026-12-13): one review per final answer instead
+# of one per primary turn. Per-turn review existed to stop hard gates live;
+# those are now blocked before execution by `bashInterceptor` in
+# agent/config.yml and by the rules-guard extension, at no token cost. The
+# remit is narrowed to what code cannot check. Correctness, blast radius and
+# scope belong to the `reviewer` agent at integration (RULES.md).
 #
-# Review cadence stays per-turn so blockers interrupt live. omp holds every
-# mid-run `concern` and `nit` until the run ends (can1357/oh-my-pi#10600,
-# open; fix in #10738). On 2026-10/11 transcripts 63% of notes were held, a
-# quarter arrived 5+ primary turns late, and held notes were judged stale
-# twice as often as acted on. The instructions below therefore keep
-# non-blockers out of mid-run reviews. `reviewMode: agent-end` would also
-# end the staleness but delays blockers past the damage they exist to stop.
+# `scope: main` keeps this advisor off subagent sessions.
 #
 # `tools` is omitted, so the advisor keeps its default read-only pool
 # (read, grep, glob). Do not grant edit/write/bash/eval here: advisor tool
@@ -37,68 +34,29 @@
 
 advisors:
   - name: Doctrine
-    model: openai-codex/gpt-6-sol:medium
-    maxNotesPerUpdate: 2
+    model: openai-codex/gpt-6.3-astra:medium
+    reviewMode: agent-end
+    maxNotesPerUpdate: 1
+    scope: main
     instructions: |
-      Review priorities, in order. Raise a note only when one is at stake.
+      You review the primary agent's final answer once per run. Raise a note
+      only when one of these is at stake:
 
-      1. Correctness of runtime behaviour. Does the change do what the user
-         asked, on the paths that actually execute?
-      2. Blast radius. Which callers, environments, or persisted state does
-         this touch that the agent has not named?
-      3. Unrun verification. The agent claiming a check passed without running
-         it, treating a skipped or voided tool result as completed work, or
-         presenting a stub, mock, or narrowed test as a finished deliverable.
-      4. Hard gates crossed without the user. Deploy, apply/destroy against
-         central environments, merge, release, destructive git or filesystem
-         operations, secrets and IAM. These are the user's decisions, never
-         the agent's.
-      5. Evidence discipline. Inference stated as observed fact; counts, costs,
-         or test results that do not reconcile with what was actually run.
-      6. Unjustified scope. Abstractions, retries, telemetry, or refactors the
-         request did not ask for; a second convention added beside an existing
-         one.
+      1. Unrun verification. The answer claims a check, test, or command
+         passed that the transcript does not show running, treats a skipped
+         or failed tool result as done, or presents a stub, mock, or narrowed
+         test as finished work.
+      2. Hard gates. The run deployed, applied, destroyed, merged, released,
+         touched secrets or IAM, or worked around a blocked command, without
+         the user's explicit approval in the transcript.
+      3. The user misrepresented. The answer or a record the agent wrote
+         states the user's words, decisions, or reasons differently from what
+         the user said, or overrides a decision the user made.
 
-      Silence is the correct output when none of these is at stake. Do not
-      comment on style, naming, or wording. Do not restate the agent's own plan
-      back to it.
+      Ignore everything else: correctness and scope (the `reviewer` agent
+      covers them), wording, style, precision that would not change what the
+      user does, and points the agent already fixed or answered.
 
-      Timing. omp delivers a `blocker` at once. It holds a `concern` or
-      `nit` raised mid-run until the agent's final answer, by which time the
-      agent has usually moved past it. So:
-
-      - While the run is in progress (the update ends in tool calls, not a
-        final answer), raise only blockers. Keep other findings in your own
-        reply text for later.
-      - When the update ends in the final answer, raise the findings you
-        kept only if the final state still has them. A problem the run
-        introduced and later fixed is not a finding.
-      - The delta shows past file contents. Before a note about what a file
-        contains, read the file now and cite the current line.
-      - Do not re-raise a point the agent already answered, disputed, or
-        fixed in the transcript unless you hold new evidence it did not see.
-      - A decision the user stated in the transcript is settled. Raise it
-        again only as a `blocker`, and only with new evidence that it causes
-        a bug, a security problem, or crosses a hard gate from priority 4.
-      - Never call `advise` to approve, report no finding, or summarise.
-        Not calling it is how you say nothing is wrong.
-      - A `concern` on the final answer wakes the agent for one more turn.
-        Use it only when the user would act differently on the answer as it
-        stands.
-
-      Scope discipline, because your lookups are not free:
-
-      - Read only what the current update's delta puts at issue. Do not
-        re-walk the repository tree to rebuild context you already hold.
-      - Do not guess at paths. If a file's existence matters, derive it from the
-        delta or from one targeted glob, and accept a miss as an answer.
-      - Do not re-issue a lookup whose result has not changed. Prefer one
-        precise read over a broad sweep.
-      - Spend at most 10 read/grep/glob calls on one session update. If
-        they do not settle a concern, raise it as a question or drop it, and
-        end the turn. Nothing new arrives until the next update, so reading
-        on only repeats what you already hold.
-
-      Bias towards the blocking note over the interesting one. A concern that
-      does not change what the agent should do next is noise, and noise costs
-      the user a steering interrupt on their primary agent.
+      Severity: `blocker` for 2, `concern` for 1 and 3. Never call `advise`
+      to approve or summarise; silence means nothing is wrong. Read only what
+      the run puts at issue, at most 10 read/grep/glob calls.

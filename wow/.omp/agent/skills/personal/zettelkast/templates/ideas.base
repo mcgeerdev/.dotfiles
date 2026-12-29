@@ -1,0 +1,50 @@
+filters:
+  and:
+    - file.inFolder("ideas")
+    - file.ext == "md"
+views:
+  - type: table
+    name: Proposals
+    filters:
+      and:
+        - 'type == "proposal"'
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - captured
+      - shaping
+      - ready
+      - active
+      - parked
+      - done
+      - dropped
+    order:
+      - file.name
+      - title
+      - scope
+      - appetite
+      - tended
+  - type: table
+    name: Notes
+    filters:
+      and:
+        - 'type == "note"'
+    groupBy:
+      property: note.maturity
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - tags
+      - updated
+  - type: table
+    name: Index notes
+    filters:
+      and:
+        - 'type == "index"'
+    order:
+      - file.name
+      - title
+      - up
+      - updated

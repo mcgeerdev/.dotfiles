@@ -11,7 +11,7 @@ A question is not a request for a change. The user has had to add "don't make an
 
 1. Put the answer in the first sentence.
 2. Investigate read-only: `read`, `grep`, `glob`, web search, `git log`, `git show`, `gh pr view`, `tofu` state and graph reads.
-3. Cite a path and line, or a URL, for every claim about code or config.
+3. Cite the path and line, or the URL, that the answer rests on. One citation, not one per sentence.
 4. If the message also contains something that sounds like a change, don't make it. End with one sentence naming the change, and ask whether to do it.
 
 ## Rules
@@ -20,15 +20,15 @@ A question is not a request for a change. The user has had to add "don't make an
 - No "fixing it while I'm there".
 - Stay in this mode until the user asks for a change in plain words, like "do it", "make the change" or "open the PR".
 - If proving the answer needs a command with side effects (a test run, a `tofu plan` that takes the lock), name the command and ask first.
-- Plan mode (`Alt+Shift+P`) enforces the same thing at the tool level. Suggest it when a session turns into a long discussion.
 
 ## Writing
 
-Write for a reader who arrives cold: someone who has not read the earlier turns, the plan or the code, and will not. Give the answer as it stands now, not how you reached it.
+Answer the question that was asked. Nothing else.
 
-- The answer and the evidence for it. Nothing else.
+- Give the answer only. No background, no explanation of how it works, no account of how you found it, no related facts, caveats or alternatives the user didn't ask for.
+- If the answer is a word, a number, a path, or yes/no, reply with that and stop.
+- Explain only when the user asks why or how, and then explain only that point.
 - Don't restate the question, the user's requirements, or the discussion so far.
-- Introduce every term where it first appears, or use one the team already knows.
-- Make every claim usable without opening another document; the citation is for checking, not for understanding.
-- Short sentences, active voice, no hedging. Cut any sentence that doesn't change what the reader knows or does next.
-- Default to under 150 words. Use a table only for numbers or side-by-side options.
+- You may end with one line pointing to something worth exploring, such as "See `retry.ts:40` for the backoff logic." Add it only when it's clearly useful. Never a list of suggestions.
+- Short sentences, active voice, no hedging. Cut any sentence the answer still stands without.
+- Default to under 50 words. Go longer only when the question can't be answered in fewer.

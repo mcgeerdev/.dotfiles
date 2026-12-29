@@ -1,0 +1,9 @@
+{
+  "name": "ticket-updates-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Block Linear comments and description edits that carry investigation detail instead of the initiative-level update.",
+  "omp": {
+    "extensions": ["./index.ts"]
+  }
+}
