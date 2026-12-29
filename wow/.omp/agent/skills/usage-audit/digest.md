@@ -66,7 +66,7 @@ GROUP BY cwd ORDER BY prompts DESC LIMIT 10;
 ## Output
 
 Write
-`/Users/devanmcgeer/.dotfiles-release/wow/.omp/audits/weekly/YYYY-MM-DD.json`
+`~/.dotfiles-release/wow/.omp/audits/weekly/YYYY-MM-DD.json`
 (today's date; create directories; overwrite on same-day rerun) with exactly
 these keys:
 

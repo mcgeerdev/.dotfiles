@@ -1,0 +1,6 @@
+[Unit]
+Description=WOW monthly usage behaviour patterns
+
+[Service]
+Type=oneshot
+ExecStart=%h/.wow/bin/usage-patterns

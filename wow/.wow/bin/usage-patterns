@@ -1,28 +1,26 @@
 #!/usr/bin/env bash
 # usage-patterns — headless monthly behaviour patterns from the weekly
-# digests, committed to the release branch. 1st of the month 09:30 +
-# RunAtLoad catch-up; the guard skips when the previous month's file
+# digests, committed to the release branch. 1st of the month 09:30 + a
+# login/boot catch-up; the guard skips when the previous month's file
 # already exists. An explicit YYYY-MM argument bypasses the guard.
 #
 #   usage-patterns           previous calendar month
 #   usage-patterns 2026-09   that month, even if already reported
 set -uo pipefail
 
-# mise shims last: gitleaks (pre-commit hook) lives only there, and an
-# inactive shim such as gh must not shadow the Homebrew binary.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+. "$(dirname "$0")/wow-lib.sh"
 
-# One WOW job at a time. RunAtLoad fires all four at login; they share the
+# One WOW job at a time. The startup catch-up fires all four; they share the
 # release worktree, and wow-sync's reinstall would kill a job mid-run.
-# lockf re-runs this script holding the lock, so guards see finished work.
-[[ -n ${WOW_LOCKED:-} ]] || WOW_LOCKED=1 exec lockf -k -t 7200 "$HOME/Library/Caches/wow-jobs.lock" "$0" "$@"
+# wow_lock re-runs this script holding the lock, so guards see finished work.
+wow_lock "$0" "$@"
 
 wt=$("$HOME/.wow/bin/wow-worktree") || { echo "usage-patterns: no worktree, skipping"; exit 0; }
 
 if [[ $# -gt 0 ]]; then
   month="$1"
 else
-  month=$(date -v-1m +%Y-%m)
+  month=$(wow_last_month)
   if [[ -f "$wt/wow/.omp/audits/patterns/$month.json" ]]; then
     echo "usage-patterns: patterns for $month exist, skipping"
     exit 0

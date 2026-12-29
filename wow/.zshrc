@@ -7,7 +7,12 @@ setopt HIST_IGNORE_DUPS
 # ": <epoch>:<duration>;" on each line, so wow-signals can count per week.
 setopt EXTENDED_HISTORY
 
-export PATH="/opt/homebrew/bin:$PATH"
+# What only one OS needs: wow-darwin/ or wow-linux/ stows ~/.zshrc.d/os.zsh.
+# It runs first so Homebrew sits behind krew and the mise shims on PATH, as
+# before, and is there for the tool checks below. It also defines notify,
+# which work and rest use.
+for f in ~/.zshrc.d/*.zsh(N); do source "$f"; done
+
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
@@ -41,7 +46,7 @@ setopt PROMPT_SUBST
 
 PROMPT='[%n@%m %1~]%F{green}(${vcs_info_msg_0_})%F '
 
-source <(fzf --zsh)
+(( $+commands[fzf] )) && source <(fzf --zsh)
 
 # if type brew &>/dev/null; then
 #     FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
@@ -51,57 +56,33 @@ source <(fzf --zsh)
 # fi
 
 work() {
-  timer "${1:-25m}" && terminal-notifier -message 'Pomodoro' \
-        -title 'Work Timer is up! Take a Break 😊'\
-        -sound Crystal
+  timer "${1:-25m}" && notify 'Work Timer is up! Take a Break 😊' 'Pomodoro'
 }
 
 rest() {
   # usage: rest 10m, rest 60s etc. Default is 5m
-  timer "${1:-5m}" && terminal-notifier -message 'Pomodoro' \
-        -title 'Break is over! Get back to work 😬'\
-        -sound Crystal
+  timer "${1:-5m}" && notify 'Break is over! Get back to work 😬' 'Pomodoro'
 }
-
-# bun completions
-[ -s "/Users/devanmcgeer/.bun/_bun" ] && source "/Users/devanmcgeer/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-alias claude-mem='/Users/devanmcgeer/.bun/bin/bun "/Users/devanmcgeer/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
-export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+alias claude-mem='"$BUN_INSTALL/bin/bun" "$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
 
-eval "$(starship init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 autoload -U compinit && compinit
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace _carapace)
+(( $+commands[carapace] )) && source <(carapace _carapace)
 
-# Shell shtuff
-source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Tab title: enclosing repo name (git or jj), else the current folder.
-# Gated to Ghostty because it is configured to stand down from managing the
-# title itself (`shell-integration-features = no-title` in
-# ~/.dotfiles/wow/.config/ghostty/config); a terminal that manages its own
-# title would overwrite the OSC 2 sequence below on every prompt.
-_repo_tab_title() {
-  [[ $TERM_PROGRAM == ghostty ]] || return
-  local dir=$PWD name=${PWD:t}
-  while [[ $dir != / ]]; do
-    if [[ -e $dir/.git || -d $dir/.jj ]]; then
-      name=${dir:t}
-      break
-    fi
-    dir=${dir:h}
-  done
-  printf '\e]2;%s\a' "${name:-/}"
-}
-autoload -Uz add-zsh-hook
-add-zsh-hook precmd _repo_tab_title
+# Shell shtuff. install.sh clones these into ~/.zsh. Order matters: fzf-tab
+# after compinit, syntax highlighting last.
+for f in fzf-tab/fzf-tab.plugin.zsh \
+  zsh-autosuggestions/zsh-autosuggestions.zsh \
+  zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [[ -r ~/.zsh/$f ]] && source ~/.zsh/$f
+done
 
 # Herdr 
 export HERDR_CONFIG_PATH="$HOME/.wow/herdr/config.toml"
@@ -166,6 +147,9 @@ tofu() {
   esac
 }
 
+# Untracked, for what one machine needs and the repo must not hold.
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
 # Last, so nothing changes PATH after mise saves it. A later change makes the
 # first prompt run mise's hook a second time and repeat its warnings.
-eval "$(mise activate zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"

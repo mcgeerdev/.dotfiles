@@ -26,3 +26,12 @@
 /wow/.omp/agent/secret-placeholder.key
 /wow/.omp/agent/sessions/
 /wow/.omp/agent/terminal-sessions/
+/wow/.omp/credential-key.lock
+/wow/.omp/debug/
+/wow/.omp/agent/codex-client-version.json
+/wow/.omp/agent/foreign-config-reviewed
+
+# Skill links omp creates to tools installed on one machine.
+/wow/.omp/agent/skills/omarchy
+/wow/.omp/agent/skills/omarchy-*
+/wow/.omp/agent/skills/superwhisper

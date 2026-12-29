@@ -7,7 +7,7 @@
   <string>wow.wow-improve</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/devanmcgeer/.wow/bin/wow-improve</string>
+    <string>@HOME@/.wow/bin/wow-improve</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
@@ -19,9 +19,9 @@
     <integer>45</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.wow-improve.log</string>
+  <string>@HOME@/Library/Logs/wow.wow-improve.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/devanmcgeer/Library/Logs/wow.wow-improve.log</string>
+  <string>@HOME@/Library/Logs/wow.wow-improve.log</string>
   <key>RunAtLoad</key>
   <true/>
 </dict>

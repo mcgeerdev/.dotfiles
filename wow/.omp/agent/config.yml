@@ -54,6 +54,7 @@ disabledProviders:
 retry:
   fallbackChains:
     advisor:
+      - anthropic/claude-haiku-5-5:medium
       - anthropic/claude-sonnet-5:medium
   rateLimitWalksChain: true
 bashInterceptor:
@@ -221,6 +222,8 @@ interruptMode: immediate
 codexResets:
   autoRedeem5h: "no"
   autoRedeemWeekly: "no"
+# ~/.omp/wt sits inside ~/.dotfiles, and APFS cannot clone a repository
+# into its own subtree, so isolated workers there fail with EINVAL.
 worktree:
   base: ~/.local/share/omp/wt
   onExit: remove

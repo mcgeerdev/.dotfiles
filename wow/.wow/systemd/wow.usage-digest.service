@@ -1,0 +1,6 @@
+[Unit]
+Description=WOW weekly omp usage digest
+
+[Service]
+Type=oneshot
+ExecStart=%h/.wow/bin/usage-digest

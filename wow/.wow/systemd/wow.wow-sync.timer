@@ -1,0 +1,10 @@
+[Unit]
+Description=WOW apply merged way-of-work releases, daily 10:00
+
+[Timer]
+OnCalendar=*-*-* 10:00:00
+OnStartupSec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

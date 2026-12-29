@@ -57,7 +57,7 @@ Base the suggestions on the current omp version and recent research. Check the o
 
 ## Output
 
-- Write one self-contained `.html` file to `/Users/devanmcgeer/.dotfiles/wow/.omp/audits/`, named with today's date.
+- Write one self-contained `.html` file to `~/.dotfiles/wow/.omp/audits/`, named with today's date.
 - Use inline CSS so it reads well. Include a table of contents, tables for the numbers, and a short summary at the top.
 - Run the unslop skill (`~/.claude/skills/unslop/SKILL.md`) over all the report text before writing the file. Leave quoted transcript excerpts and command output as they are.
 
