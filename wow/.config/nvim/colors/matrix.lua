@@ -353,6 +353,36 @@ local groups = {
 	HarpoonWindow = { fg = p.fg, bg = p.bg1 },
 }
 
+-- These draw no background, so the terminal's own shows through. Completion,
+-- hover and the other popups without a border keep theirs: over code, the
+-- background is the only thing marking their edges.
+local transparent = {
+	"Normal",
+	"NormalNC",
+	"CursorLine", -- CursorLineNr still marks the line
+	"Folded",
+	"StatusLine",
+	"StatusLineNC",
+	"TabLine",
+	"TabLineFill",
+	"MiniStatuslineDevinfo",
+	"MiniStatuslineFilename",
+	"MiniStatuslineFileinfo",
+	"MiniStatuslineInactive",
+	"TelescopeNormal",
+	"TelescopeBorder",
+	"TelescopePromptNormal",
+	"TelescopePromptBorder",
+	"TelescopePreviewBorder",
+}
+for _, group in ipairs(transparent) do
+	groups[group].bg = nil
+end
+
+-- nvim-notify fades against this and warns when it has no background. It
+-- links to Normal by default, which no longer has one.
+groups.NotifyBackground = { bg = p.bg }
+
 for group, opts in pairs(groups) do
 	hl(group, opts)
 end
