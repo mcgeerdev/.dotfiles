@@ -9,5 +9,6 @@ brew "mise"
 brew "neovim"
 brew "stow"
 brew "terminal-notifier"
+brew "tree-sitter-cli" # nvim-treesitter compiles parsers with it
 
 cask "font-fira-code-nerd-font"

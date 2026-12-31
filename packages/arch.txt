@@ -6,5 +6,6 @@ lua
 mise
 neovim
 stow
+tree-sitter-cli
 ttf-firacode-nerd
 zsh
